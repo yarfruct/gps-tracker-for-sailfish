@@ -44,6 +44,12 @@ Page {
         required.mapping: Plugin.AnyMappingFeatures
         required.geocoding: Plugin.AnyGeocodingFeatures
     }
+    PositionSource {
+        id: positionSource
+        active: true
+        nmeaSource: "test.log"
+    }
+
     Rectangle {
         id:rectangleMap
         width:parent.width
@@ -55,6 +61,47 @@ Page {
             gesture.enabled: true
             zoomLevel: 15
             center: QtPositioning.coordinate(57.622080, 39.887140)
+            MapQuickItem{
+                coordinate: positionSource.position.coordinate
+                sourceItem: Image{
+                    id: image
+                    width: 35
+                    height: 50
+                    source: "file:mapMarker.png"
+                }
+                anchorPoint.x: image.width/2
+                anchorPoint.y: image.height
+            }
         }
-    }
+      }
+        Button {
+            id:but
+            width: 150
+            x: parent.width/2 - width/2
+            y: parent.height * 0.9 + 10
+            text: qsTr("Me")
+            onClicked: {
+                map.center = positionSource.position.coordinate
+            }
+        }
+        Button {
+            id:butUnzoom
+            width: 100
+            x: parent.width/2 - width - 100
+            y: parent.height * 0.9 + 10
+            text: qsTr("-")
+            onClicked: {
+                map.zoomLevel -= 1
+            }
+        }
+        Button {
+            id:butZoom
+            width: 100
+            x: parent.width/2 + 100
+            y: parent.height * 0.9 + 10
+            text: qsTr("+")
+            onClicked: {
+                map.zoomLevel +=1
+            }
+        }
 }
