@@ -48,8 +48,10 @@ Page {
         id: positionSource
         active: true
         nmeaSource: "test.log"
+        onPositionChanged: {
+            mapline.addCoordinate(position.coordinate)
+        }
     }
-
     Rectangle {
         id:rectangleMap
         width:parent.width
@@ -59,9 +61,15 @@ Page {
             anchors.fill: rectangleMap
             plugin: osmPlugin
             gesture.enabled: true
-            zoomLevel: 15
-            center: positionSource.position.coordinate
+            zoomLevel: 10
+            center: (0, 0)
+            MapPolyline {
+                    id: mapline
+                    line.width: 3
+                    line.color: 'green'
+                }
             MapQuickItem{
+                id: mapQuickItem
                 coordinate: positionSource.position.coordinate
                 sourceItem: Image{
                     id: image
@@ -72,13 +80,6 @@ Page {
                 anchorPoint.x: image.width/2
                 anchorPoint.y: image.height
             }
-        }
-    }
-    MouseArea {
-        anchors.fill: rectangleMap
-        onPressAndHold: {
-            console.log('latitude = '+ (map.toCoordinate(Qt.point(mouse.x,mouse.y))).latitude);
-            console.log('longitude = '+ (map.toCoordinate(Qt.point(mouse.x,mouse.y))).longitude);
         }
     }
     Button {
