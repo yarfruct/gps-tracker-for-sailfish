@@ -11,6 +11,10 @@
 <context>
     <name>FirstPage</name>
     <message>
+        <source>Rec</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Me</source>
         <translation type="unfinished"></translation>
     </message>
@@ -20,6 +24,10 @@
     </message>
     <message>
         <source>+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stop</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

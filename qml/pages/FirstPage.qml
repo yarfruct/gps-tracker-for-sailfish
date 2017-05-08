@@ -30,11 +30,11 @@
 
 import QtQuick 2.0
 import Sailfish.Silica 1.0
-import QtPositioning 5.0
+import QtPositioning 5.3
 import QtLocation 5.0
 
-
 Page {
+    property bool rec: false
     id: page
     allowedOrientations: Orientation.All
     Plugin {
@@ -49,7 +49,8 @@ Page {
         active: true
         nmeaSource: "test.log"
         onPositionChanged: {
-            mapline.addCoordinate(position.coordinate)
+            if (rec == true)
+                mapline.addCoordinate(position.coordinate)
         }
     }
     Rectangle {
@@ -61,13 +62,13 @@ Page {
             anchors.fill: rectangleMap
             plugin: osmPlugin
             gesture.enabled: true
-            zoomLevel: 10
-            center: (0, 0)
+            zoomLevel: 5
+            center: QtPositioning.coordinate(55.67, 37.56)
             MapPolyline {
-                    id: mapline
-                    line.width: 3
-                    line.color: 'green'
-                }
+                id: mapline
+                line.width: 3
+                line.color: 'green'
+            }
             MapQuickItem{
                 id: mapQuickItem
                 coordinate: positionSource.position.coordinate
@@ -83,12 +84,36 @@ Page {
         }
     }
     Button {
+        id:record
+        width: 100
+        color: "red"
+        x: parent.width-100
+        y: parent.height * 0.7 + 10
+        text: qsTr("Rec")
+        onClicked: {
+            mapline.path = []
+            rec = true
+        }
+    }
+    Button {
+        id:stop
+        width: 100
+        color: "black"
+        x: parent.width-100
+        y: parent.height * 0.7 + 100
+        text: qsTr("Stop")
+        onClicked: {
+            rec = false
+        }
+    }
+    Button {
         id:but
         width: 150
         x: parent.width/2 - width/2
         y: parent.height * 0.9 + 10
         text: qsTr("Me")
         onClicked: {
+            map.zoomLevel = 15
             map.center = positionSource.position.coordinate
         }
     }
@@ -113,3 +138,4 @@ Page {
         }
     }
 }
+
