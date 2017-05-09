@@ -165,5 +165,15 @@ Page {
             map.zoomLevel +=1
         }
     }
+    Button {
+        id: secondPage
+        //anchors.fill: rectangleButton
+        color: "blue"
+        width: 50
+        x: parent.width - 50
+        y: 100
+        text: qsTr("F")
+        onClicked: pageStack.push(Qt.resolvedUrl("SecondPage.qml"))
+    }
 }
 
