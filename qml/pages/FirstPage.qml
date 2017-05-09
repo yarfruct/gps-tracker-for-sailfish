@@ -35,6 +35,7 @@ import QtLocation 5.0
 
 Page {
     property bool rec: false
+    property bool flag: false
     id: page
     allowedOrientations: Orientation.All
     Plugin {
@@ -51,6 +52,8 @@ Page {
         onPositionChanged: {
             if (rec == true)
                 mapline.addCoordinate(position.coordinate)
+            if (flag == true)
+                map.center = positionSource.position.coordinate
         }
     }
     Rectangle {
@@ -86,11 +89,14 @@ Page {
     Button {
         id:record
         width: 100
+        visible: true
         color: "red"
         x: parent.width-100
         y: parent.height * 0.7 + 10
         text: qsTr("Rec")
         onClicked: {
+            record.visible = false
+            stop.visible = true
             mapline.path = []
             rec = true
         }
@@ -99,11 +105,33 @@ Page {
         id:stop
         width: 100
         color: "black"
+        visible: false
         x: parent.width-100
-        y: parent.height * 0.7 + 100
+        y: parent.height * 0.7 + 10
         text: qsTr("Stop")
         onClicked: {
+            stop.visible = false
+            record.visible = true
             rec = false
+        }
+    }
+    Button {
+        id: pos
+        width: 50
+        x: 0
+        y: parent.height * 0.7 + 10
+        color: "green"
+        text: qsTr("V")
+        onClicked: {
+            if (flag == false)
+            {
+                flag = true
+            }
+            else
+            {
+                flag = false
+                map.center = positionSource.position.coordinate
+            }
         }
     }
     Button {
