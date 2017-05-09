@@ -20,4 +20,21 @@ Page{
             });
         }
     }
+    Label {
+        id: pointView
+        x:100
+        y:100
+        text: qsTr("Point")
+    }
+    function displayPoint(){
+        favoritePoint.retriveAllPoint(function(pointList){
+            var points = "Point";
+            for(var i = 0; i < pointList.length; i++){
+                var point = pointList.item(i);
+                points += ' ' + point.id + ": " + point.name + "\n" + point.latitude + "\n" + point.longetude + " \n"
+            }
+            pointView.text = points
+        });
+    }
+    Component.onCompleted: displayPoint();
 }
