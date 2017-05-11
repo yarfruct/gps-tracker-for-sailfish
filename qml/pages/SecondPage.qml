@@ -4,37 +4,37 @@ import QtQuick.LocalStorage 2.0
 
 Page{
     id:page
-    Item {
-       id: favoritePoint
-        property var database
-        Component.onCompleted:{
-            database = LocalStorage.openDatabaseSync("Point", 1.0)
-            database.transaction(function(tx) {
-                tx.executeSql('CREATE TABLE IF NOT EXISTS Point(id INTEGER PRIMARY KEY, name TEXT, latitude DOUBLE, longetude DOUBLE)');
-            });
+
+
+    SilicaListView {
+        id: listView
+        model: favoritePoint.retriveAllPoint(function(pointList){ listView.model = pointList.length});
+        anchors.fill: parent
+        header: PageHeader {
+            title: qsTr("Favorite point")
         }
-        function retriveAllPoint(callback){
-            database.readTransaction(function(tx){
-                var result = tx.executeSql("SELECT * FROM Point");
-                callback(result.rows);
-            });
-        }
-    }
-    Label {
-        id: pointView
-        x:100
-        y:100
-        text: qsTr("Point")
-    }
-    function displayPoint(){
-        favoritePoint.retriveAllPoint(function(pointList){
-            var points = "Point";
-            for(var i = 0; i < pointList.length; i++){
-                var point = pointList.item(i);
-                points += ' ' + point.id + ": " + point.name + "\n" + point.latitude + "\n" + point.longetude + " \n"
+        delegate: BackgroundItem {
+            id: delegate
+
+            Label {
+                id: pointView
+                text: qsTr("Item") + " " + model.index
+
+                x: Theme.horizontalPageMargin
+                anchors.verticalCenter: parent.verticalCenter
+                color: delegate.highlighted ? Theme.highlightColor : Theme.primaryColor
             }
-            pointView.text = points
-        });
+            function displayPoint(){
+                favoritePoint.retriveAllPoint(function(pointList){
+                    var points = "Point";
+                    var point = pointList.item(listView.model.index);
+                    points = point.name + " " + point.id + ": " + point.latitude + point.longetude + " \n"
+                    pointView.text = points
+                });
+            }
+            onClicked: console.log("Clicked " + index)
+            Component.onCompleted: displayPoint();
+        }
+        VerticalScrollDecorator {}
     }
-    Component.onCompleted: displayPoint();
 }

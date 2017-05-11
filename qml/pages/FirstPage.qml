@@ -173,7 +173,7 @@ Page {
         x: parent.width - 50
         y: 100
         text: qsTr("F")
-        onClicked: pageStack.push(Qt.resolvedUrl("SecondPage.qml"))
+        onClicked: pageStack.push(Qt.resolvedUrl("PointScreen.qml"))
     }
 }
 

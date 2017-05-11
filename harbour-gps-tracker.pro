@@ -18,7 +18,6 @@ SOURCES += src/harbour-gps-tracker.cpp
 
 OTHER_FILES += qml/harbour-gps-tracker.qml \
     qml/cover/CoverPage.qml \
-    qml/pages/FirstPage.qml \
     rpm/harbour-gps-tracker.changes.in \
     rpm/harbour-gps-tracker.spec \
     rpm/harbour-gps-tracker.yaml \
@@ -40,5 +39,5 @@ TRANSLATIONS += translations/harbour-gps-tracker-de.ts
 DISTFILES += \
     qml/pages/mapMarker.png \
     qml/pages/test.log \
-    qml/pages/mapline.qml \
+    qml/pages/FirstPage.qml \
     qml/pages/SecondPage.qml

@@ -9,9 +9,17 @@
     </message>
 </context>
 <context>
-    <name>FirstPage</name>
+    <name>Map</name>
     <message>
         <source>Rec</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>V</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27,22 +35,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Stop</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>V</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>F</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
-    <name>SecondPage</name>
+    <name>PointScreen</name>
     <message>
-        <source>Point</source>
+        <source>Favorite point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Item</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
