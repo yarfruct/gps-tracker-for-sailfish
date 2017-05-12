@@ -14,7 +14,10 @@ TARGET = harbour-gps-tracker
 
 CONFIG += sailfishapp
 
-SOURCES += src/harbour-gps-tracker.cpp
+SOURCES += src/harbour-gps-tracker.cpp \
+    GPXlib/GPX.cpp \
+    GPXlib/GPXPoint.cpp \
+    GPXlib/GPXXMLHandler.cpp
 
 OTHER_FILES += qml/harbour-gps-tracker.qml \
     qml/cover/CoverPage.qml \
@@ -40,4 +43,20 @@ DISTFILES += \
     qml/pages/mapMarker.png \
     qml/pages/test.log \
     qml/pages/FirstPage.qml \
-    qml/pages/SecondPage.qml
+    qml/pages/SecondPage.qml \
+    GPXlib/libGPX.so
+
+HEADERS += \
+    GPXlib/GPX.h \
+    GPXlib/GPX_global.h \
+    GPXlib/GPXPoint.h \
+    GPXlib/GPXXMLHandler.h
+
+win32:CONFIG(release, debug|release): LIBS += -L$$PWD/GPXlib/release/ -lGPX
+else:win32:CONFIG(debug, debug|release): LIBS += -L$$PWD/GPXlib/debug/ -lGPX
+else:unix: LIBS += -L$$PWD/GPXlib/ -lGPX
+
+INCLUDEPATH += $$PWD/GPXlib
+DEPENDPATH += $$PWD/GPXlib
+
+QT += xml
