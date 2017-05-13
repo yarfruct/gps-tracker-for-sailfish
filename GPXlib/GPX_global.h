@@ -1,3 +1,5 @@
+// Copyright (C) 2013 raptorswing.
+
 #ifndef GPX_GLOBAL_H
 #define GPX_GLOBAL_H
 

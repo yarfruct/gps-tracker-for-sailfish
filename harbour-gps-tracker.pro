@@ -44,7 +44,10 @@ DISTFILES += \
     qml/pages/test.log \
     qml/pages/FirstPage.qml \
     qml/pages/SecondPage.qml \
-    GPXlib/libGPX.so
+    GPXlib/libGPX.so \
+    GPXlib/libGPX.so.1 \
+    GPXlib/libGPX.so.1.0 \
+    GPXlib/libGPX.so.1.0.0
 
 HEADERS += \
     GPXlib/GPX.h \
@@ -52,11 +55,9 @@ HEADERS += \
     GPXlib/GPXPoint.h \
     GPXlib/GPXXMLHandler.h
 
-win32:CONFIG(release, debug|release): LIBS += -L$$PWD/GPXlib/release/ -lGPX
-else:win32:CONFIG(debug, debug|release): LIBS += -L$$PWD/GPXlib/debug/ -lGPX
-else:unix: LIBS += -L$$PWD/GPXlib/ -lGPX
+QT += xml
+
+macx|win32: LIBS += -L$$PWD/GPXlib/ -lGPX
 
 INCLUDEPATH += $$PWD/GPXlib
 DEPENDPATH += $$PWD/GPXlib
-
-QT += xml

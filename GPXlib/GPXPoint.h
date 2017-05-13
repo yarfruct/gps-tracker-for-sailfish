@@ -1,3 +1,5 @@
+// Copyright (C) 2013 raptorswing.
+
 #ifndef GPXPOINT_H
 #define GPXPOINT_H
 
@@ -8,8 +10,7 @@
 /**
  * @brief The GPXPoint class is a glorified struct. I'm sorry.
  */
-class GPXSHARED_EXPORT GPXPoint
-{
+class GPXSHARED_EXPORT GPXPoint {
 public:
     GPXPoint();
     ~GPXPoint();
