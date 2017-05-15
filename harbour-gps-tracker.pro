@@ -47,7 +47,9 @@ DISTFILES += \
     GPXlib/libGPX.so \
     GPXlib/libGPX.so.1 \
     GPXlib/libGPX.so.1.0 \
-    GPXlib/libGPX.so.1.0.0
+    GPXlib/libGPX.so.1.0.0 \
+    qml/pages/MainScreen.qml \
+    qml/pages/PointScreen.qml
 
 HEADERS += \
     GPXlib/GPX.h \

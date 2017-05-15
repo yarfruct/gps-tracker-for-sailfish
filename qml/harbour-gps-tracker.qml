@@ -35,7 +35,7 @@ import QtQuick.LocalStorage 2.0
 
 ApplicationWindow
 {
-    initialPage: Component { Map { } }
+    initialPage: Component { MainScreen { } }
     cover: Qt.resolvedUrl("cover/CoverPage.qml")
     allowedOrientations: defaultAllowedOrientations
     Item {

@@ -9,7 +9,7 @@
     </message>
 </context>
 <context>
-    <name>Map</name>
+    <name>MainScreen</name>
     <message>
         <source>Rec</source>
         <translation type="unfinished"></translation>

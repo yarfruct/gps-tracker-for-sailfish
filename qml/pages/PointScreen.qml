@@ -28,7 +28,7 @@ Page{
                 favoritePoint.retriveAllPoint(function(pointList){
                     var points = "Point";
                     var point = pointList.item(listView.model.index);
-                    points = point.name + " " + point.id + ": " + point.latitude + point.longetude + " \n"
+                    points = point.name + " " + point.id + ": " + point.latitude + ", " + point.longetude + " \n"
                     pointView.text = points
                 });
             }
