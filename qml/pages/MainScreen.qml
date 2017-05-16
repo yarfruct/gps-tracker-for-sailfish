@@ -177,7 +177,7 @@ Page {
             y: 2*parent.height/3
             color: "green"
             opacity: 1
-            text: qsTr("V")
+            text: qsTr("Me")
             onClicked: {
                 map.center = positionSource.position.coordinate
             }
@@ -201,14 +201,24 @@ Page {
 
     }
     Button {
-        id: secondPage
+        id: tracksOpenButton
         //anchors.fill: rectangleButton
         color: "blue"
-        width: 50
-        x: parent.width - 50
-        y: 100
-        text: qsTr("F")
-        onClicked: pageStack.push(Qt.resolvedUrl("PointScreen.qml"))
+        width: 100
+        x: parent.width-100
+        y: 50
+        text: qsTr("Tracks")
+        onClicked: pageStack.push(Qt.resolvedUrl("RecordedTracksScreen.qml"))
+    }
+    Button {
+        id: placesOpenButton
+        //anchors.fill: rectangleButton
+        color: "blue"
+        width: 100
+        x: parent.width-100
+        y: 150
+        text: qsTr("Places")
+        onClicked: pageStack.push(Qt.resolvedUrl("PlaceScreen.qml"))
     }
 }
 
