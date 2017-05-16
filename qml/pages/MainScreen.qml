@@ -35,7 +35,6 @@ import QtLocation 5.0
 
 Page {
     property bool rec: false
-    property bool flag: false
     id: page
     allowedOrientations: Orientation.All
     Plugin {
@@ -52,14 +51,12 @@ Page {
         onPositionChanged: {
             if (rec == true)
                 mapline.addCoordinate(position.coordinate)
-            if (flag == true)
-                map.center = positionSource.position.coordinate
         }
     }
     Rectangle {
         id:rectangleMap
         width:parent.width
-        height: parent.height * 0.9
+        height: parent.height
         Map {
             id: map
             anchors.fill: rectangleMap
@@ -86,84 +83,122 @@ Page {
             }
         }
     }
-    Button {
-        id:record
-        width: 100
-        visible: true
-        color: "red"
-        x: parent.width-100
-        y: parent.height * 0.7 + 10
-        text: qsTr("Rec")
-        onClicked: {
-            record.visible = false
-            stop.visible = true
-            mapline.path = []
-            rec = true
-        }
-    }
-    Button {
-        id:stop
-        width: 100
-        color: "black"
-        visible: false
-        x: parent.width-100
-        y: parent.height * 0.7 + 10
-        text: qsTr("Stop")
-        onClicked: {
-            stop.visible = false
-            record.visible = true
-            rec = false
-        }
-    }
-    Button {
-        id: pos
-        width: 50
-        x: 0
-        y: parent.height * 0.7 + 10
-        color: "green"
-        text: qsTr("V")
-        onClicked: {
-            if (flag == false)
-            {
-                flag = true
+    Rectangle {
+        id: controlRec
+        width: 205
+        height: 70
+        x: parent.width-205
+        y: parent.height * 0.8
+        color: "transparent"
+        radius: 5
+        Button {
+            id:record
+            width: 100
+            visible: true
+            color: "red"
+            x: parent.width-100
+            y: 0
+            text: qsTr("Rec")
+            onClicked: {
+                record.visible = false
+                stop.visible = true
+                pause.visible = true
+                //mapline.path = []
+                rec = true
             }
-            else
-            {
-                flag = false
+        }
+        Button {
+            id:stop
+            width: 100
+            color: "black"
+            visible: false
+            x: parent.width-205
+            y: 0
+            text: qsTr("Stop")
+            onClicked: {
+                rec = false
+                pause.visible = false
+                record.visible = true
+                stop.visible = false
+                pageStack.push(Qt.resolvedUrl("SaveTrack.qml"))
+            }
+        }
+        Button {
+            id:pause
+            width: 100
+            color: "gray"
+            visible: false
+            x: parent.width-100
+            y: 0
+            text: qsTr("Pause")
+            onClicked: {
+                pause.visible = false
+                record.visible = true
+                rec = false
+            }
+        }
+    }
+    Rectangle {
+        id: controlMap
+        width: 50
+        height: 215
+        x: parent.width-50
+        y: parent.height * 0.5
+        color: "transparent"
+        radius: 5
+        Button {
+            id:butZoom
+            width: 50
+            x: 0
+            y: 0
+            color: "blue"
+            opacity: 1
+            text: qsTr("+")
+            onClicked: {
+                map.zoomLevel +=1
+            }
+        }
+        Button {
+            id:butUnzoom
+            width: 50
+            x: 0
+            y: parent.height/3
+            color: "blue"
+            opacity: 1
+            text: qsTr("-")
+            onClicked: {
+                map.zoomLevel -= 1
+            }
+        }
+        Button {
+            id: myPosition
+            width: 50
+            x: 0
+            y: 2*parent.height/3
+            color: "green"
+            opacity: 1
+            text: qsTr("V")
+            onClicked: {
                 map.center = positionSource.position.coordinate
             }
         }
     }
-    Button {
-        id:but
-        width: 150
-        x: parent.width/2 - width/2
-        y: parent.height * 0.9 + 10
-        text: qsTr("Me")
-        onClicked: {
-            map.zoomLevel = 15
-            map.center = positionSource.position.coordinate
-        }
-    }
-    Button {
-        id:butUnzoom
+    Rectangle {
+        id: scaleView
         width: 100
-        x: parent.width/2 - width - 100
-        y: parent.height * 0.9 + 10
-        text: qsTr("-")
-        onClicked: {
-            map.zoomLevel -= 1
+        height: 40
+        x: 25
+        y: parent.height - 50
+        color: "blue"
+        radius: 5
+        Label {
+            font.pixelSize: 20
+            x: 20
+            color: "black"
+            text: "test"
         }
-    }
-    Button {
-        id:butZoom
-        width: 100
-        x: parent.width/2 + 100
-        y: parent.height * 0.9 + 10
-        text: qsTr("+")
-        onClicked: {
-            map.zoomLevel +=1
-        }
+
+
     }
     Button {
         id: secondPage
