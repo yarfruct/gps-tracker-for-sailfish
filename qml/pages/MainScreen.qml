@@ -202,7 +202,6 @@ Page {
     }
     Button {
         id: tracksOpenButton
-        //anchors.fill: rectangleButton
         color: "blue"
         width: 100
         x: parent.width-100
@@ -212,7 +211,6 @@ Page {
     }
     Button {
         id: placesOpenButton
-        //anchors.fill: rectangleButton
         color: "blue"
         width: 100
         x: parent.width-100

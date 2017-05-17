@@ -4,19 +4,7 @@ import QtQuick.LocalStorage 2.0
 
 Page{
     id:page
-    // onCompleted: pageStack.pushAttached(Qt.resolvedUrl("CommunitiesPage.qml"), {"pageStack": pageStack})
     Rectangle{
-        Timer {
-            id: pagesTimer
-            interval: 500
-            repeat: false
-            running: false
-            // onTriggered: pageStack.pushAttached(Qt.resolvedUrl("ImportedTracksScreen.qml"), {"pageStack": pageStack})
-        }
-
-        Component.onCompleted: {
-            pagesTimer.start()
-        }
         SilicaListView {
             id: listView
             model: favoritePoint.retriveAllPoint(function(pointList){ listView.model = pointList.length});
