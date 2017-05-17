@@ -19,7 +19,7 @@ bool GPXXMLHandler::startElement(const QString&,
     if (qName.toLower() == "trkpt") {
         if (this->currentPoint != 0) {
             this->errorMessage = "Mismatched element open/close tags "
-                    "- there is already an open tag";
+                                 "- there is already an open tag";
             return false;
         }
         this->currentPoint = new GPXPoint();
@@ -52,7 +52,7 @@ bool GPXXMLHandler::characters(const QString& ch) {
     double ele = ch.toDouble(&ok);
     QDateTime time = QDateTime::fromString(ch, Qt::ISODate);
     if ((!this->lastQName.isEmpty() && this->lastQName.top() == "time"
-         && this->currentPoint != 0) || !ok) {
+            && this->currentPoint != 0) || !ok) {
         this->errorMessage = "Failed to parse " + ch + " as double";
         return false;
     }
