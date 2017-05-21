@@ -69,6 +69,7 @@ Page {
                 line.width: 3
                 line.color: 'green'
             }
+            maximumZoomLevel: 40
             MapQuickItem{
                 id: mapQuickItem
                 coordinate: positionSource.position.coordinate
@@ -76,7 +77,7 @@ Page {
                     id: image
                     width: 35
                     height: 50
-                    source: "file:mapMarker.png"
+                    source: "file:buttons/main_marker.png"
                 }
                 anchorPoint.x: image.width/2
                 anchorPoint.y: image.height
