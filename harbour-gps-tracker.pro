@@ -51,7 +51,24 @@ DISTFILES += \
     qml/pages/MainScreen.qml \
     qml/pages/ImportedTracksScreen.qml \
     qml/pages/RecordedTracksScreen.qml \
-    qml/pages/PlaceScreen.qml
+    qml/pages/PlaceScreen.qml \
+    qml/pages/buttons/additional_marker.png \
+    qml/pages/buttons/find_me_button.png \
+    qml/pages/buttons/limit_unzoom_button.png \
+    qml/pages/buttons/limit_zoom_button.png \
+    qml/pages/buttons/main_marker.png \
+    qml/pages/buttons/pause_button.png \
+    qml/pages/buttons/places_button.png \
+    qml/pages/buttons/record_button.png \
+    qml/pages/buttons/stop_button.png \
+    qml/pages/buttons/tracks_button.png \
+    qml/pages/buttons/unzoom_button.png \
+    qml/pages/buttons/zoom_button.png \
+    qml/pages/ControlRec.qml \
+    qml/pages/ControlMap.qml \
+    qml/pages/ControlMenu.qml \
+    qml/pages/ScaleMap.qml \
+    qml/pages/SaveTrackScreen.qml
 
 HEADERS += \
     GPXlib/GPX.h \

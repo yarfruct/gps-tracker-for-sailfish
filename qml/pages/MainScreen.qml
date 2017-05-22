@@ -84,140 +84,21 @@ Page {
             }
         }
     }
-    Rectangle {
-        id: controlRec
-        width: 205
-        height: 70
-        x: parent.width-205
+    ControlMenu {
+        x: parent.width - 80
+        y: parent.height * 0.1
+    }
+    ControlMap{
+        x: parent.width - 80
+        y: parent.height * 0.45
+    }
+    ControlRec {
+        x: parent.width - 260
         y: parent.height * 0.8
-        color: "transparent"
-        radius: 5
-        Button {
-            id:record
-            width: 100
-            visible: true
-            color: "red"
-            x: parent.width-100
-            y: 0
-            text: qsTr("Rec")
-            onClicked: {
-                record.visible = false
-                stop.visible = true
-                pause.visible = true
-                //mapline.path = []
-                rec = true
-            }
-        }
-        Button {
-            id:stop
-            width: 100
-            color: "black"
-            visible: false
-            x: parent.width-205
-            y: 0
-            text: qsTr("Stop")
-            onClicked: {
-                rec = false
-                pause.visible = false
-                record.visible = true
-                stop.visible = false
-                pageStack.push(Qt.resolvedUrl("SaveTrack.qml"))
-            }
-        }
-        Button {
-            id:pause
-            width: 100
-            color: "gray"
-            visible: false
-            x: parent.width-100
-            y: 0
-            text: qsTr("Pause")
-            onClicked: {
-                pause.visible = false
-                record.visible = true
-                rec = false
-            }
-        }
     }
-    Rectangle {
-        id: controlMap
-        width: 50
-        height: 215
-        x: parent.width-50
-        y: parent.height * 0.5
-        color: "transparent"
-        radius: 5
-        Button {
-            id:butZoom
-            width: 50
-            x: 0
-            y: 0
-            color: "blue"
-            opacity: 1
-            text: qsTr("+")
-            onClicked: {
-                map.zoomLevel +=1
-            }
-        }
-        Button {
-            id:butUnzoom
-            width: 50
-            x: 0
-            y: parent.height/3
-            color: "blue"
-            opacity: 1
-            text: qsTr("-")
-            onClicked: {
-                map.zoomLevel -= 1
-            }
-        }
-        Button {
-            id: myPosition
-            width: 50
-            x: 0
-            y: 2*parent.height/3
-            color: "green"
-            opacity: 1
-            text: qsTr("Me")
-            onClicked: {
-                map.center = positionSource.position.coordinate
-            }
-        }
-    }
-    Rectangle {
-        id: scaleView
-        width: 100
-        height: 40
-        x: 25
-        y: parent.height - 50
-        color: "blue"
-        radius: 5
-        Label {
-            font.pixelSize: 20
-            x: 20
-            color: "black"
-            text: "test"
-        }
-
-
-    }
-    Button {
-        id: tracksOpenButton
-        color: "blue"
-        width: 100
-        x: parent.width-100
-        y: 50
-        text: qsTr("Tracks")
-        onClicked: pageStack.push(Qt.resolvedUrl("RecordedTracksScreen.qml"))
-    }
-    Button {
-        id: placesOpenButton
-        color: "blue"
-        width: 100
-        x: parent.width-100
-        y: 150
-        text: qsTr("Places")
-        onClicked: pageStack.push(Qt.resolvedUrl("PlaceScreen.qml"))
+    ScaleMap {
+        x: 30
+        y: parent.height - 70
     }
 }
 
