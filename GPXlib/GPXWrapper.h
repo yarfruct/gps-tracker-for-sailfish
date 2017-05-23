@@ -1,3 +1,4 @@
+// Copyright (C) 2017 konstantin.samorodov.
 #ifndef GPXWRAPPER_H
 #define GPXWRAPPER_H
 

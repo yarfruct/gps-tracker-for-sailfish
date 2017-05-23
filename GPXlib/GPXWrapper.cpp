@@ -1,6 +1,7 @@
+// Copyright (C) 2017 konstantin.samorodov.
 #include "GPXWrapper.h"
 
-GPXWrapper::GPXWrapper(QObject *parent) : QObject(parent) {
+GPXWrapper::GPXWrapper(QObject* parent) : QObject(parent) {
     gpxObject = new GPX();
 }
 
