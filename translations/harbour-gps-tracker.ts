@@ -22,7 +22,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Item</source>
+        <source>You don&apos;t have any point</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

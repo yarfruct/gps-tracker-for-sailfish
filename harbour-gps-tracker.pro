@@ -68,7 +68,11 @@ DISTFILES += \
     qml/pages/ControlMap.qml \
     qml/pages/ControlMenu.qml \
     qml/pages/ScaleMap.qml \
-    qml/pages/SaveTrackScreen.qml
+    qml/pages/SaveTrackScreen.qml \
+    qml/Dao.qml \
+    qml/PointListModel.qml \
+    qml/model/PointListModel.qml \
+    qml/service/Dao.qml
 
 HEADERS += \
     GPXlib/GPX.h \
