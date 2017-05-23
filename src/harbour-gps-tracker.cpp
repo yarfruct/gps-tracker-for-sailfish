@@ -33,7 +33,7 @@
 #endif
 
 #include <sailfishapp.h>
-
+#include <GPXWrapper.h>
 
 int main(int argc, char* argv[]) {
     // SailfishApp::main() will display "qml/template.qml", if you need more
@@ -44,6 +44,6 @@ int main(int argc, char* argv[]) {
     //   - SailfishApp::pathTo(QString) to get a QUrl to a resource file
     //
     // To display the view, call "show()" (will show fullscreen on device).
-
+    qmlRegisterType<GPXWrapper>("GPXModule", 1, 0, "GPX");
     return SailfishApp::main(argc, argv);
 }

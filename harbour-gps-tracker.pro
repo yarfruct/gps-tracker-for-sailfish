@@ -17,7 +17,8 @@ CONFIG += sailfishapp
 SOURCES += src/harbour-gps-tracker.cpp \
     GPXlib/GPX.cpp \
     GPXlib/GPXPoint.cpp \
-    GPXlib/GPXXMLHandler.cpp
+    GPXlib/GPXXMLHandler.cpp \
+    GPXlib/GPXWrapper.cpp
 
 OTHER_FILES += qml/harbour-gps-tracker.qml \
     qml/cover/CoverPage.qml \
@@ -78,7 +79,8 @@ HEADERS += \
     GPXlib/GPX.h \
     GPXlib/GPX_global.h \
     GPXlib/GPXPoint.h \
-    GPXlib/GPXXMLHandler.h
+    GPXlib/GPXXMLHandler.h \
+    GPXlib/GPXWrapper.h
 
 QT += xml
 
