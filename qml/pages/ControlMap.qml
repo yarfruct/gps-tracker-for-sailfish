@@ -23,7 +23,7 @@ Rectangle {
         x: 0
         y: parent.height/3 + 5
         opacity: 0.8
-        enabled: ((map.zoomLevel > 2) ? true : false)
+        enabled: ((map.zoomLevel > 3) ? true : false)
         icon.source:  "file:buttons/unzoom_button.png"
         icon.scale: (down) ? 0.14 : 0.15
         onClicked: {

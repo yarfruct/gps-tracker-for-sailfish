@@ -63,13 +63,13 @@ Page {
             plugin: osmPlugin
             gesture.enabled: true
             zoomLevel: 5
+            minimumZoomLevel : 3
             center: QtPositioning.coordinate(55.67, 37.56)
             MapPolyline {
                 id: mapline
                 line.width: 3
-                line.color: 'green'
+                line.color: 'blue'
             }
-            maximumZoomLevel: 40
             MapQuickItem{
                 id: mapQuickItem
                 coordinate: positionSource.position.coordinate
