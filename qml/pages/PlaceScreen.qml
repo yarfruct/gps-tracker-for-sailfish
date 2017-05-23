@@ -25,7 +25,7 @@ Page{
 
             Label {
                 id: pointView
-                text: name + ': ' + latitude + ',' + longetude
+                text: name + ': ' + latitude + ', ' + longetude
                 x: Theme.horizontalPageMargin
                 anchors.verticalCenter: parent.verticalCenter
                 color: delegate.highlighted ? Theme.highlightColor : Theme.primaryColor
@@ -41,7 +41,7 @@ Page{
             for (var i = 0; i < points.length; i++) {
                 var point = points.item(i)
                 listView.model.addPoint(point.id, point.name, point.latitude, point.longetude)
-                if(points == null) {
+                if(points.length == null) {
                     ifNoPoint.text = qsTr("You don't have any point");
                 }
             }
