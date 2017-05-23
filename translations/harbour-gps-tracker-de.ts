@@ -9,13 +9,6 @@
     </message>
 </context>
 <context>
-    <name>ImportedTracksScreen</name>
-    <message>
-        <source>Imported tracks: </source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>PlaceScreen</name>
     <message>
         <source>Favourite places:</source>
@@ -23,13 +16,6 @@
     </message>
     <message>
         <source>You don&apos;t have any point</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>RecordedTracksScreen</name>
-    <message>
-        <source>Recorded tracks: </source>
         <translation type="unfinished"></translation>
     </message>
 </context>
