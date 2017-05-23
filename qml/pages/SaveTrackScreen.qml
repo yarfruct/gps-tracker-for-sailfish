@@ -1,6 +1,43 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 
-Page{
+Dialog {
+    Column {
+        width: parent.width
+        DialogHeader {
+            id: savedialog
+            acceptText: qsTr("Save")
+            cancelText: qsTr("Cancel")
+        }
+        Label {
+            id: saveNameLabel
+            text: qsTr("Name track: ")
+            x: Theme.horizontalPageMargin
+            color: Theme.highlightColor
+        }
+        TextField {
+            id: nameTextField
+            width: parent.width
+            focus: true
+            placeholderText: qsTr("Track-01.05.2017.12:30")
+            label:qsTr("Track-01.05.2017.12:30")
+        }
+        Label {
+            id: saveAboutLabel
+            text: qsTr("About track: ")
+            x: Theme.horizontalPageMargin
+            color: Theme.highlightColor
+        }
+        TextArea {
+            id: aboutTextArea
+            width: parent.width
+            height: 240
+            color: "white"
+            placeholderText: qsTr("Something about the track")
+            label:qsTr("Something about the track")
+        }
+    }
+    onDone: {
 
+    }
 }

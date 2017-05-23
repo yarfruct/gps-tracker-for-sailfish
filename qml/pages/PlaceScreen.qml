@@ -41,7 +41,7 @@ Page{
             for (var i = 0; i < points.length; i++) {
                 var point = points.item(i)
                 listView.model.addPoint(point.id, point.name, point.latitude, point.longetude)
-                if(points.length == null) {
+                if(points.length == 0) {
                     ifNoPoint.text = qsTr("You don't have any point");
                 }
             }

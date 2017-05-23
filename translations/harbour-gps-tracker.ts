@@ -19,4 +19,31 @@
         <translation type="unfinished"></translation>
     </message>
 </context>
+<context>
+    <name>SaveTrackScreen</name>
+    <message>
+        <source>Save</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name track: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Track-01.05.2017.12:30</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>About track: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Something about the track</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
 </TS>
