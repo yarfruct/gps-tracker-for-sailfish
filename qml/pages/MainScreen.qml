@@ -34,6 +34,8 @@ import QtPositioning 5.3
 import QtLocation 5.0
 
 Page {
+    property var latitude
+    property var longetude
     property bool rec: false
     id: page
     allowedOrientations: Orientation.All
@@ -82,6 +84,23 @@ Page {
                 anchorPoint.x: image.width/2
                 anchorPoint.y: image.height
             }
+            MapQuickItem{
+                id: mapPlace
+                coordinate: positionSource.position.coordinate
+                sourceItem: Image{
+                    id: imagePlace
+                    width: 35
+                    height: 50
+                    source: "file:buttons/additional_marker.png"
+                }
+                anchorPoint.x: imagePlace.width/2
+                anchorPoint.y: imagePlace.height
+            }
+            property MapQuickItem place
+            Component.onCompleted: {
+                place = mapPlace
+                map.addMapItem(place)
+            }
         }
     }
     ControlMenu {
@@ -100,5 +119,10 @@ Page {
         x: 30
         y: parent.height - 70
     }
+    function panMap(latitude, longetude){
+        map.center = QtPositioning.coordinate(latitude, longetude)
+        map.place.coordinate = QtPositioning.coordinate(latitude, longetude)
+    }
+    Component.onCompleted: panMap(latitude, longetude)
 }
 

@@ -1,6 +1,8 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import QtQuick.LocalStorage 2.0
+import QtPositioning 5.3
+import QtLocation 5.0
 import "../service"
 import "../model"
 
@@ -30,7 +32,10 @@ Page{
                 anchors.verticalCenter: parent.verticalCenter
                 color: delegate.highlighted ? Theme.highlightColor : Theme.primaryColor
             }
-            onClicked: pageStack.push(Qt.resolvedUrl("MainScreen.qml"))
+            onClicked:{
+                pageStack.push(Qt.resolvedUrl("MainScreen.qml"),
+                               {latitude: latitude, longetude: longetude});
+            }
         }
         VerticalScrollDecorator {}
     }
