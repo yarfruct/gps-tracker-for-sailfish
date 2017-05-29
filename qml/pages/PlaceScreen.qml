@@ -33,8 +33,7 @@ Page{
                 color: delegate.highlighted ? Theme.highlightColor : Theme.primaryColor
             }
             onClicked:{
-                pageStack.push(Qt.resolvedUrl("MainScreen.qml"),
-                               {latitude: latitude, longetude: longetude});
+                pageStack.navigateBack();
             }
         }
         VerticalScrollDecorator {}

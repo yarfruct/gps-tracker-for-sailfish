@@ -36,6 +36,7 @@ import QtLocation 5.0
 Page {
     property var latitude
     property var longetude
+    property bool panToPoint: false
     property bool rec: false
     id: page
     allowedOrientations: Orientation.All
@@ -86,7 +87,6 @@ Page {
             }
             MapQuickItem{
                 id: mapPlace
-                coordinate: positionSource.position.coordinate
                 sourceItem: Image{
                     id: imagePlace
                     width: 35
@@ -120,8 +120,11 @@ Page {
         y: parent.height - 70
     }
     function panMap(latitude, longetude){
-        map.center = QtPositioning.coordinate(latitude, longetude)
-        map.place.coordinate = QtPositioning.coordinate(latitude, longetude)
+        if(panToPoint) {
+            map.center = QtPositioning.coordinate(latitude, longetude)
+            map.place.coordinate = QtPositioning.coordinate(latitude, longetude)
+            panToPoint = false
+        }
     }
     Component.onCompleted: panMap(latitude, longetude)
 }

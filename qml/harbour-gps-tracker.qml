@@ -37,6 +37,7 @@ import QtQuick.LocalStorage 2.0
 ApplicationWindow
 {
     Dao {id: dao}
+    MainScreen {id: mainScreen}
 
     initialPage: Component { MainScreen { } }
     cover: Qt.resolvedUrl("cover/CoverPage.qml")
