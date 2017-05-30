@@ -31,9 +31,18 @@
 #include <QtQuick>
 
 #include <sailfishapp.h>
+#include <sys/types.h>
+#include <sys/stat.h>
 #include <GPXWrapper.h>
 
 int main(int argc, char* argv[]) {
+
+    mode_t process_mask= umask(0);
+    mkdir("Tracks",  S_IRWXU | S_IRWXG | S_IRWXO);
+    mkdir("Tracks/RecordedTracks",  S_IRWXU | S_IRWXG | S_IRWXO);
+    mkdir("Tracks/ImportedTracks",  S_IRWXU | S_IRWXG | S_IRWXO);
+    umask(process_mask);
+
     // SailfishApp::main() will display "qml/template.qml", if you need more
     // control over initialization, you can use:
     //
