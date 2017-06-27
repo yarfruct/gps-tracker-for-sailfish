@@ -73,7 +73,8 @@ DISTFILES += \
     qml/Dao.qml \
     qml/PointListModel.qml \
     qml/model/PointListModel.qml \
-    qml/service/Dao.qml
+    qml/service/Dao.qml \
+    qml/model/MapViewModel.qml
 
 HEADERS += \
     GPXlib/GPX.h \

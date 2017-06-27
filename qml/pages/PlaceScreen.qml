@@ -25,6 +25,40 @@ Page{
         delegate: BackgroundItem {
             id: delegate
 
+            Button {
+                id:addViev
+                color: "red"
+                width: 75
+                height: 30
+                text: 'on'
+                x: parent.width - 90
+                y: 20
+                visible: !isView
+                opacity: 0.8
+                onClicked: {
+                    addViev.visible = false
+                    removeView.visible = true
+                    dao.updateView(id, true)
+                }
+            }
+
+            Button {
+                id:removeView
+                color: "green"
+                width: 75
+                height: 30
+                text: 'off'
+                x: parent.width - 90
+                y: 20
+                visible: isView
+                opacity: 0.8
+                onClicked: {
+                    removeView.visible = false
+                    addViev.visible = true
+                    dao.updateView(id, false)
+                }
+            }
+
             Label {
                 id: pointView
                 text: name + ': ' + latitude + ', ' + longetude
@@ -34,6 +68,8 @@ Page{
             }
             onClicked:{
                 pageStack.navigateBack();
+                /*pageStack.pop(Qt.resolvedUrl("MainScreen.qml"),
+                                                       {place: QtPositioning.coordinate(latitude, longetude)});*/
             }
         }
         VerticalScrollDecorator {}
@@ -44,8 +80,8 @@ Page{
         dao.retriveAllPoint(function(points){
             for (var i = 0; i < points.length; i++) {
                 var point = points.item(i)
-                listView.model.addPoint(point.id, point.name, point.latitude, point.longetude)
-                if(points.length == 0) {
+                listView.model.addPoint(point.id, point.name, point.latitude, point.longetude, point.isView)
+                if(points.length === 0) {
                     ifNoPoint.text = qsTr("You don't have any point");
                 }
             }

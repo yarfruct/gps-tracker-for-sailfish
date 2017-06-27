@@ -32,11 +32,13 @@ import QtQuick 2.0
 import Sailfish.Silica 1.0
 import QtPositioning 5.3
 import QtLocation 5.0
+import "../service"
+import "../model"
 
 Page {
     property var latitude
     property var longetude
-    property bool panToPoint: false
+    property alias place : map.center
     property bool rec: false
     id: page
     allowedOrientations: Orientation.All
@@ -85,21 +87,24 @@ Page {
                 anchorPoint.x: image.width/2
                 anchorPoint.y: image.height
             }
-            MapQuickItem{
-                id: mapPlace
-                sourceItem: Image{
-                    id: imagePlace
-                    width: 35
-                    height: 50
-                    source: "file:buttons/additional_marker.png"
-                }
-                anchorPoint.x: imagePlace.width/2
-                anchorPoint.y: imagePlace.height
+            MapItemView {
+                id:mapView
+                model: MapViewModel {id: mapViewModel}
+                delegate: mapPlace
             }
-            property MapQuickItem place
-            Component.onCompleted: {
-                place = mapPlace
-                map.addMapItem(place)
+            Component{
+                id: mapPlace
+                MapQuickItem{
+                    coordinate: QtPositioning.coordinate(latitude, longetude)
+                    sourceItem: Image{
+                        id: imagePlace
+                        width: 35
+                        height: 50
+                        source: "file:buttons/additional_marker.png"
+                    }
+                    anchorPoint.x: imagePlace.width/2
+                    anchorPoint.y: imagePlace.height
+                }
             }
         }
     }
@@ -119,13 +124,23 @@ Page {
         x: 30
         y: parent.height - 70
     }
-    function panMap(latitude, longetude){
+    function panMap(place){
         if(panToPoint) {
-            map.center = QtPositioning.coordinate(latitude, longetude)
-            map.place.coordinate = QtPositioning.coordinate(latitude, longetude)
-            panToPoint = false
+            map.center = place
         }
     }
-    Component.onCompleted: panMap(latitude, longetude)
+    //Component.onCompleted: panMap(place)
+    function pointView(){
+        mapView.model.clear();
+        dao.retriveAllPoint(function(points){
+            for (var i = 0; i < points.length; i++) {
+                var point = points.item(i)
+                if(point.isView === 1){
+                    mapView.model.addView(point.id, point.latitude, point.longetude)
+                }
+            }
+        });
+    }
+    onStatusChanged: pointView()
 }
 
