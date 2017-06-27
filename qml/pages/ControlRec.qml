@@ -2,6 +2,7 @@ import QtQuick 2.0
 import Sailfish.Silica 1.0
 
 Rectangle {
+    border.pixelAligned: parent.width
     width: 260
     height: 120
     color: "transparent"
