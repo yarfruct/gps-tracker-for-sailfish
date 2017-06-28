@@ -109,15 +109,18 @@ Page {
         }
     }
     ControlMenu {
-        x: parent.width - 80
+        anchors.right: parent.right
+        anchors.rightMargin: 5
         y: parent.height * 0.1
     }
     ControlMap{
-        x: parent.width - 80
+        anchors.right: parent.right
+        anchors.rightMargin: 5
         y: parent.height * 0.45
     }
     ControlRec {
-        x: parent.width - 260
+        anchors.right: parent.right
+        anchors.rightMargin: 5
         y: parent.height * 0.8
     }
     ScaleMap {
