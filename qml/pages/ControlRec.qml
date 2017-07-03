@@ -17,10 +17,10 @@ Rectangle {
         anchors.rightMargin: 20
         y: 20
         onClicked: {
+            mapline.visible = true
             record.visible = false
             stop.visible = true
             pause.visible = true
-            //mapline.path = []
             rec = true
         }
     }
@@ -38,7 +38,9 @@ Rectangle {
             pause.visible = false
             record.visible = true
             stop.visible = false
+            mapline.visible = false
             pageStack.push(Qt.resolvedUrl("SaveTrackScreen.qml"))
+            mapline.path = []
         }
     }
     IconButton {
@@ -51,6 +53,7 @@ Rectangle {
         icon.source:  "file:buttons/pause_button.png"
         icon.scale: (down) ? 0.22 * pr : 0.23 * pr
         onClicked: {
+            mapline.visible = true
             pause.visible = false
             record.visible = true
             rec = false
