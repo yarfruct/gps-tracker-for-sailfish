@@ -127,12 +127,13 @@ Page {
         x: 30
         y: parent.height - 70
     }
-    function panMap(place){
-        if(panToPoint) {
-            map.center = place
-        }
+    function panMap(id){
+        var point
+        dao.retrievePointById(id, function(point){
+            map.center = QtPositioning.coordinate(point.latitude, point.longetude)
+            console.log(point.latitude + ', '+ point.longetude + ', ' + map.center)
+        });
     }
-    //Component.onCompleted: panMap(place)
     function pointView(){
         mapView.model.clear();
         dao.retriveAllPoint(function(points){

@@ -30,4 +30,11 @@ Item {
             tx.executeSql("UPDATE FavoritPlace SET isView = ? WHERE id = ?", [isView, id]);
         });
      }
+
+    function retrievePointById(id, callback) {
+        database.readTransaction(function(tx) {
+            var result = tx.executeSql("SELECT * FROM FavoritPlace WHERE id = ?", [id]);
+            callback(result.rows.item(0));
+        });
+    }
 }

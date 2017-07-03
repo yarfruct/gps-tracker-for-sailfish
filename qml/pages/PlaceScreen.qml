@@ -7,7 +7,7 @@ import "../service"
 import "../model"
 
 Page{
-    id:page
+    id: page
 
     SilicaListView {
         id: listView
@@ -25,49 +25,52 @@ Page{
         delegate: BackgroundItem {
             id: delegate
 
-            Button {
-                id:addViev
-                color: "red"
-                width: 75
-                height: 30
-                text: 'on'
-                x: parent.width - 90
-                y: 20
-                visible: !isView
-                opacity: 0.8
-                onClicked: {
-                    addViev.visible = false
-                    removeView.visible = true
-                    dao.updateView(id, true)
+            Row {
+                id: rowButton
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                Button {
+                    id: addViev
+                    color: "red"
+                    width: parent.parent.width * 0.2
+                    text: 'off'
+                    visible: !isView
+                    opacity: 0.8
+                    onClicked: {
+                        addViev.visible = false
+                        removeView.visible = true
+                        dao.updateView(id, true)
+                    }
                 }
-            }
 
-            Button {
-                id:removeView
-                color: "green"
-                width: 75
-                height: 30
-                text: 'off'
-                x: parent.width - 90
-                y: 20
-                visible: isView
-                opacity: 0.8
-                onClicked: {
-                    removeView.visible = false
-                    addViev.visible = true
-                    dao.updateView(id, false)
+                Button {
+                    id:removeView
+                    color: "green"
+                    width: parent.parent.width * 0.2
+                    text: 'on'
+                    visible: isView
+                    opacity: 0.8
+                    onClicked: {
+                        removeView.visible = false
+                        addViev.visible = true
+                        dao.updateView(id, false)
+                    }
                 }
             }
 
             Label {
                 id: pointView
+                anchors.left: parent.left
+                anchors.right: rowButton.left
                 text: name + ': ' + latitude + ', ' + longetude
                 x: Theme.horizontalPageMargin
                 anchors.verticalCenter: parent.verticalCenter
                 color: delegate.highlighted ? Theme.highlightColor : Theme.primaryColor
             }
             onClicked:{
+
                 pageStack.navigateBack();
+               // mainScreen.panMap(id)
                 /*pageStack.pop(Qt.resolvedUrl("MainScreen.qml"),
                                                        {place: QtPositioning.coordinate(latitude, longetude)});*/
             }
