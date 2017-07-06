@@ -37,6 +37,18 @@ public slots:
     const QList<GPXPoint>& points() const;
 
     /**
+    * @brief return size.
+    * @return
+    */
+    int size();
+
+    /**
+    * @brief clean object.
+    * @return
+    */
+    void clean();
+
+    /**
     * @brief Append a single point to the GPX track
     *
     * @param lat

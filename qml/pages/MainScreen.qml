@@ -32,6 +32,7 @@ import QtQuick 2.0
 import Sailfish.Silica 1.0
 import QtPositioning 5.3
 import QtLocation 5.0
+import harbour.gps.tracker.GPXWrapper 1.0
 import "../service"
 import "../model"
 
@@ -39,6 +40,7 @@ Page {
     property var latitude
     property var longetude
     property alias place : map.center
+
     property bool rec: false
     id: page
     allowedOrientations: Orientation.All
@@ -54,8 +56,11 @@ Page {
         active: true
         nmeaSource: "test.log"
         onPositionChanged: {
-            if (rec == true)
+            if (rec == true) {
                 mapline.addCoordinate(position.coordinate)
+                gpx.appendPoint(position.coordinate.latitude, position.coordinate.longitude)
+
+            }
         }
     }
     Rectangle {

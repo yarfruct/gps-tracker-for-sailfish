@@ -43,14 +43,6 @@ int main(int argc, char* argv[]) {
     mkdir("Tracks/ImportedTracks",  S_IRWXU | S_IRWXG | S_IRWXO);
     umask(process_mask);
 
-    // SailfishApp::main() will display "qml/template.qml", if you need more
-    // control over initialization, you can use:
-    //
-    //   - SailfishApp::application(int, char *[]) to get the QGuiApplication *
-    //   - SailfishApp::createView() to get a new QQuickView * instance
-    //   - SailfishApp::pathTo(QString) to get a QUrl to a resource file
-    //
-    // To display the view, call "show()" (will show fullscreen on device).
-    qmlRegisterType<GPXWrapper>("GPXModule", 1, 0, "GPX");
+    qmlRegisterType<GPXWrapper>("harbour.gps.tracker.GPXWrapper", 1, 0, "GPXWrapper");
     return SailfishApp::main(argc, argv);
 }

@@ -21,6 +21,16 @@ const QList<GPXPoint>& GPXWrapper::points() const {
     return gpxObject->points();
 }
 
+int GPXWrapper::size() {
+    QList<GPXPoint> list = gpxObject->points();
+    int size = list.count();
+    return size;
+}
+
+void GPXWrapper::clean() {
+    gpxObject = new GPX ();
+}
+
 void GPXWrapper::appendPoint(double lat, double lon, double height) {
     GPXPoint* point = new GPXPoint();
     point->longitude = lon;
@@ -31,7 +41,7 @@ void GPXWrapper::appendPoint(double lat, double lon, double height) {
 }
 
 void GPXWrapper::toFile(const QString filename) {
-    QFile datafile(filename);
+    QFile datafile("Tracks/RecordedTracks/"+filename+".gpx");
     datafile.open(QIODevice::WriteOnly);
     QByteArray* s = new QByteArray();
     gpxObject->toXML(s);

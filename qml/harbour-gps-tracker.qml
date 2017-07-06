@@ -33,12 +33,15 @@ import Sailfish.Silica 1.0
 import "pages"
 import "service"
 import QtQuick.LocalStorage 2.0
+import harbour.gps.tracker.GPXWrapper 1.0
 
 ApplicationWindow
 {
     Dao {id: dao}
     MainScreen {id: mainScreen}
-
+    GPXWrapper {
+        id: gpx
+    }
     initialPage: Component { MainScreen { } }
     cover: Qt.resolvedUrl("cover/CoverPage.qml")
     allowedOrientations: defaultAllowedOrientations

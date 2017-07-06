@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import harbour.gps.tracker.GPXWrapper 1.0
 
 Dialog {
     Column {
@@ -37,7 +38,18 @@ Dialog {
             label:qsTr("Something about the track")
         }
     }
-    onDone: {
+    onAccepted: {
+        gpx.toFile(nameTextField.text)
+        gpx.clean()
+        console.log("save")
+    }
 
+    onRejected: {
+        gpx.clean()
+        console.log("delete")
+    }
+
+    onDone: {
+        console.log(gpx.size())
     }
 }
