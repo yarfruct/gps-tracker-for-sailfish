@@ -56,11 +56,11 @@ bool GPXWrapper::parseFile(QString filePath) {
 }
 
 void GPXWrapper::renameFile(const QString filename, const QString new_filename) {
-    QFile datafile("Tracks/RecordedTracks/"+filename);
+    QFile datafile("Tracks/RecordedTracks/" + filename);
     datafile.rename(new_filename);
 }
 
 void GPXWrapper::removeFile(const QString filename) {
-    QFile datafile("Tracks/RecordedTracks/"+filename);
+    QFile datafile("Tracks/RecordedTracks/" + filename);
     datafile.remove();
 }

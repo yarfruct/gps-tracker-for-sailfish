@@ -48,6 +48,8 @@ Page{
                     MenuItem{
                         text: "Rename track"
                         onClicked: {
+                            gpx.renameFile(fileName,'new'+fileName);
+                            console.log("rename"+fileName)
                         }
                     }
                     MenuItem{
