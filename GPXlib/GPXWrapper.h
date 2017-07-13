@@ -72,6 +72,10 @@ public slots:
     * @param filePath path to the the .gpx file you want parsed
     */
     bool parseFile(QString filePath);
+
+    void renameFile(const QString filename, const QString new_filename);
+
+    void removeFile(const QString filename);
 };
 
 #endif // GPXWRAPPER_H

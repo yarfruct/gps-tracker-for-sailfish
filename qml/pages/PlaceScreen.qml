@@ -68,15 +68,14 @@ Page{
                 color: delegate.highlighted ? Theme.highlightColor : Theme.primaryColor
             }
 
-            signal activated(double latitude, double longetude)
             onClicked:{
-                delegate.activated(latitude, longetude)
+                activated(latitude, longetude)
                 pageStack.navigateBack();
             }
         }
         VerticalScrollDecorator {}
     }
-
+    signal activated(double latitude, double longetude)
     function displayPoint(){
         listView.model.clear();
         dao.retriveAllPoint(function(points){

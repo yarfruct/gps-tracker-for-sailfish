@@ -37,7 +37,7 @@
 
 int main(int argc, char* argv[]) {
 
-    mode_t process_mask= umask(0);
+    mode_t process_mask = umask(0);
     mkdir("Tracks",  S_IRWXU | S_IRWXG | S_IRWXO);
     mkdir("Tracks/RecordedTracks",  S_IRWXU | S_IRWXG | S_IRWXO);
     mkdir("Tracks/ImportedTracks",  S_IRWXU | S_IRWXG | S_IRWXO);

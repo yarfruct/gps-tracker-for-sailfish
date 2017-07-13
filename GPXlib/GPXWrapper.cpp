@@ -28,7 +28,7 @@ int GPXWrapper::size() {
 }
 
 void GPXWrapper::clean() {
-    gpxObject = new GPX ();
+    gpxObject = new GPX();
 }
 
 void GPXWrapper::appendPoint(double lat, double lon, double height) {
@@ -41,7 +41,7 @@ void GPXWrapper::appendPoint(double lat, double lon, double height) {
 }
 
 void GPXWrapper::toFile(const QString filename) {
-    QFile datafile("Tracks/RecordedTracks/"+filename+".gpx");
+    QFile datafile("Tracks/RecordedTracks/" + filename + ".gpx");
     datafile.open(QIODevice::WriteOnly);
     QByteArray* s = new QByteArray();
     gpxObject->toXML(s);
@@ -53,4 +53,14 @@ bool GPXWrapper::parseFile(QString filePath) {
     bool tmp = GPX::parseGPXFile(filePath, gpxObject);
     emit gpxObjectChanged();
     return tmp;
+}
+
+void GPXWrapper::renameFile(const QString filename, const QString new_filename) {
+    QFile datafile("Tracks/RecordedTracks/"+filename);
+    datafile.rename(new_filename);
+}
+
+void GPXWrapper::removeFile(const QString filename) {
+    QFile datafile("Tracks/RecordedTracks/"+filename);
+    datafile.remove();
 }
