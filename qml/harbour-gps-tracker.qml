@@ -42,6 +42,7 @@ ApplicationWindow
     GPXWrapper {
         id: gpx
     }
+    ScaleMap{id: scaleMap}
     initialPage: Component { MainScreen { } }
     cover: Qt.resolvedUrl("cover/CoverPage.qml")
     allowedOrientations: defaultAllowedOrientations

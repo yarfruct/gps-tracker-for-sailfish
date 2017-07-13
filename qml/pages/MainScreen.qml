@@ -35,10 +35,10 @@ import QtLocation 5.0
 import harbour.gps.tracker.GPXWrapper 1.0
 import "../service"
 import "../model"
+//import "../helper.js" as Helper
 
 Page {
-    property var latitude
-    property var longetude
+    property var flag
     property alias place : map.center
 
     property bool rec: false
@@ -111,6 +111,7 @@ Page {
                     anchorPoint.y: imagePlace.height
                 }
             }
+            onZoomLevelChanged: page.scale()
         }
     }
     ControlMenu {
@@ -128,16 +129,33 @@ Page {
         anchors.rightMargin: 5
         y: parent.height * 0.8
     }
-    ScaleMap {
-        x: 30
-        y: parent.height - 70
+    /*ScaleMap{
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+    }*/
+    Label{
+        id: scaleLabel
+        font.pixelSize: 20
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: imageScale.horizontalCenter
+        color: "black"
+        text:'x'
     }
-    function panMap(id){
-        var point
-        dao.retrievePointById(id, function(point){
-            map.center = QtPositioning.coordinate(point.latitude, point.longetude)
-            console.log(point.latitude + ', '+ point.longetude + ', ' + map.center)
-        });
+    Image{
+        id: imageScale
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        opacity: 0.6
+        width: parent.parent.width * 0.3
+        height: parent.parent.height * 0.05
+        source: "file:images/scale.png"
+    }
+    function scale() {
+        var s
+        s = 4007570 * (Math.abs(Math.cos(map.center.latitude))) / Math.pow(2 , (map.zoomLevel + 8))
+        s = (s * 245) / 2.54
+        s = s.toFixed(2)
+        scaleLabel.text = s + 'm в 1cm'
     }
     function pointView(){
         mapView.model.clear();
@@ -150,6 +168,8 @@ Page {
             }
         });
     }
-    onStatusChanged: pointView()
+    onStatusChanged:{
+        pointView()
+    }
 }
 

@@ -67,12 +67,11 @@ Page{
                 anchors.verticalCenter: parent.verticalCenter
                 color: delegate.highlighted ? Theme.highlightColor : Theme.primaryColor
             }
-            onClicked:{
 
+            signal activated(double latitude, double longetude)
+            onClicked:{
+                delegate.activated(latitude, longetude)
                 pageStack.navigateBack();
-               // mainScreen.panMap(id)
-                /*pageStack.pop(Qt.resolvedUrl("MainScreen.qml"),
-                                                       {place: QtPositioning.coordinate(latitude, longetude)});*/
             }
         }
         VerticalScrollDecorator {}
@@ -90,5 +89,7 @@ Page{
             }
         });
     }
-    Component.onCompleted: displayPoint()
+    Component.onCompleted: {
+        displayPoint()
+    }
 }
