@@ -112,6 +112,11 @@ Page {
                 }
             }
             onZoomLevelChanged: page.scale()
+            MouseArea {
+                width: rectangleMap.width
+                height: rectangleMap.height
+                onPressAndHold: console.log(map.toCoordinate(Qt.point(mouse.x, mouse.y)))
+            }
         }
     }
     ControlMenu {
