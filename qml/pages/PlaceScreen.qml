@@ -58,8 +58,9 @@ Page{
                 }
             }
 
-            Label {
+            Text {
                 id: pointView
+                elide: Text.ElideRight
                 anchors.left: parent.left
                 anchors.right: rowButton.left
                 text: name + ': ' + latitude + ', ' + longitude
