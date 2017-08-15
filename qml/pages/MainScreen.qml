@@ -100,7 +100,7 @@ Page {
             Component{
                 id: mapPlace
                 MapQuickItem{
-                    coordinate: QtPositioning.coordinate(latitude, longetude)
+                    coordinate: QtPositioning.coordinate(latitude, longitude)
                     sourceItem: Image{
                         id: imagePlace
                         width: 35
@@ -115,7 +115,9 @@ Page {
             MouseArea {
                 width: rectangleMap.width
                 height: rectangleMap.height
-                onPressAndHold: console.log(map.toCoordinate(Qt.point(mouse.x, mouse.y)))
+                onPressAndHold: {
+                    pageStack.push(Qt.resolvedUrl("SavePlace.qml"), {latitude:((map.toCoordinate(Qt.point(mouse.x,mouse.y))).latitude), longitude: ((map.toCoordinate(Qt.point(mouse.x,mouse.y))).longitude)});
+                }
             }
         }
     }
@@ -158,7 +160,7 @@ Page {
     function scale() {
         var s
         s = 4007570 * (Math.abs(Math.cos(map.center.latitude))) / Math.pow(2 , (map.zoomLevel + 8))
-        s = (s * 245) / 2.54
+        s = (s * 295) / 2.54
         s = s.toFixed(2)
         scaleLabel.text = s + 'm в 1cm'
     }
@@ -168,7 +170,7 @@ Page {
             for (var i = 0; i < points.length; i++) {
                 var point = points.item(i)
                 if(point.isView === 1){
-                    mapView.model.addView(point.id, point.latitude, point.longetude)
+                    mapView.model.addView(point.id, point.latitude, point.longitude)
                 }
             }
         });

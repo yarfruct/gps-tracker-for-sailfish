@@ -2,17 +2,17 @@ import QtQuick 2.0
 
 ListModel {
 
-    function addPoint(id, name, latitude, longetude, isView) {
+    function addPoint(id, name, latitude, longitude, isView) {
         append({
                    id: id,
                    name: name,
                    latitude: latitude,
-                   longetude: longetude,
+                   longitude: longitude,
                    isView: isView
                });
     }
 
-    function updatePoint(id, name, latitude, longetude, isView) {
-        set(index, {name: name, latitude: latitude, longetude: longetude, isView: isView})
+    function updatePoint(id, name, latitude, longitude, isView) {
+        set(index, {name: name, latitude: latitude, longitude: longitude, isView: isView})
     }
 }

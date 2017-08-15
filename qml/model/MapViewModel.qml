@@ -2,15 +2,15 @@ import QtQuick 2.0
 
 ListModel {
 
-    function addView(id, latitude, longetude) {
+    function addView(id, latitude, longitude) {
         append({
                    id: id,
                    latitude: latitude,
-                   longetude: longetude
+                   longitude: longitude
                });
     }
 
-    function updateView (id, latitude, longetude) {
-        set(index, {latitude: latitude, longetude: longetude})
+    function updateView (id, latitude, longitude) {
+        set(index, {latitude: latitude, longitude: longitude})
     }
 }

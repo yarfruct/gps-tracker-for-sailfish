@@ -22,7 +22,7 @@ Page{
             y: page.height / 2
             anchors.horizontalCenter: parent.horizontalCenter
         }
-        delegate: BackgroundItem {
+        delegate: ListItem {
             id: delegate
 
             Row {
@@ -62,31 +62,53 @@ Page{
                 id: pointView
                 anchors.left: parent.left
                 anchors.right: rowButton.left
-                text: name + ': ' + latitude + ', ' + longetude
+                text: name + ': ' + latitude + ', ' + longitude
                 x: Theme.horizontalPageMargin
                 anchors.verticalCenter: parent.verticalCenter
                 color: delegate.highlighted ? Theme.highlightColor : Theme.primaryColor
             }
-
+            menu: ContextMenu{
+                MenuLabel{
+                    text: "Place setting"
+                }
+                MenuItem{
+                    id: rename
+                    text: "Rename place"
+                    onClicked: {
+                        pageStack.push(Qt.resolvedUrl("RenamePlace.qml"), {id: id});
+                    }
+                }
+                MenuItem{
+                    id:remove
+                    text: "Remove place"
+                    onClicked: {
+                        dao.removePoint(id)
+                        displayPoint()
+                    }
+                }
+            }
             onClicked:{
-                activated(latitude, longetude)
+                page.activated(latitude, longitude)
                 pageStack.navigateBack();
             }
         }
         VerticalScrollDecorator {}
     }
-    signal activated(double latitude, double longetude)
+    signal activated(double latitude, double longitude)
     function displayPoint(){
         listView.model.clear();
         dao.retriveAllPoint(function(points){
             for (var i = 0; i < points.length; i++) {
                 var point = points.item(i)
-                listView.model.addPoint(point.id, point.name, point.latitude, point.longetude, point.isView)
+                listView.model.addPoint(point.id, point.name, point.latitude, point.longitude, point.isView)
                 if(points.length === 0) {
                     ifNoPoint.text = qsTr("You don't have any point");
                 }
             }
         });
+    }
+    onStatusChanged: {
+        displayPoint()
     }
     Component.onCompleted: {
         displayPoint()
