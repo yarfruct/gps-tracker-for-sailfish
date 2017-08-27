@@ -82,10 +82,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Name track: </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Track-01.05.2017.12:30</source>
         <translation type="unfinished"></translation>
     </message>
@@ -95,6 +91,10 @@
     </message>
     <message>
         <source>Something about the track</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Track: </source>
         <translation type="unfinished"></translation>
     </message>
 </context>

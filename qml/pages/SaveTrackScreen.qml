@@ -12,7 +12,7 @@ Dialog {
         }
         Label {
             id: saveNameLabel
-            text: qsTr("Name track: ")
+            text: qsTr("Track: ")
             x: Theme.horizontalPageMargin
             color: Theme.highlightColor
         }
@@ -40,8 +40,11 @@ Dialog {
     }
     onAccepted: {
         gpx.toFile(nameTextField.text)
+        console.log('from save' + gpx.size())
         gpx.clean()
+        console.log(previousPage(Page))
         console.log("save")
+
     }
 
     onRejected: {

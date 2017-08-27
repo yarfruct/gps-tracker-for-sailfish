@@ -3,6 +3,7 @@ import Sailfish.Silica 1.0
 import Qt.labs.folderlistmodel 2.1
 import harbour.gps.tracker.GPXWrapper 1.0
 
+
 Page{
     id:page
         SilicaListView {
@@ -18,16 +19,9 @@ Page{
                 showFiles: true
                 nameFilters: ["*.gpx"]
             }
+
             header: PageHeader {
                 title: qsTr("Recorded tracks: ")
-            }
-            function updateModel() {
-                    var folder = "file:///home/nemo/Tracks/RecordedTracks"
-                    if (folderModel) {
-                        folder = folderModel.folder
-                        folderModel.destroy()
-                    }
-                    folderModel = modelComponent.createObject(listView, {"folder": folder})
             }
             delegate: ListItem {
                 id: fileDelegate
@@ -46,10 +40,13 @@ Page{
                         text: "Track setting"
                     }
                     MenuItem{
-                        text: "Rename track"
+                        text: "Edit track"
                         onClicked: {
+                            pageStack.push(Qt.resolvedUrl("SaveTrackScreen.qml"))
                             gpx.renameFile(fileName,'new'+fileName);
+
                             console.log("rename"+fileName)
+                            console.log(gpx.size() + 'from edit')
                         }
                     }
                     MenuItem{
@@ -61,14 +58,28 @@ Page{
                     }
 
                 }
-                Component {
-                    id: modelComponent
-                    FolderListModel {}
-                }
             }
             VerticalScrollDecorator {}
+            property variant folderModel
+                        function updateModel() {
+                            var folder = ""
+                            if (folderModel) {
+                                console.log(folderModel);
+                                folder = folderModel.folder
+                                folderModel.destroy()
+                                console.log(folderModel);
+                            }
+                            console.log('was here')
+                            console.log(folderModel)
+                            //folderModel = modelComponent.createObject(listView, {"folder": folder})
+                            listView.model = modelComponent.createObject(listView, {"folder": folder})
+                        }
+                        Component {
+                            id: modelComponent
+                            FolderListModel {}
+                        }
+                        Component.onCompleted: updateModel();
 
-            Component.onCompleted: updateModel()
         }
     onStatusChanged: {
         if (status == PageStatus.Active) {
