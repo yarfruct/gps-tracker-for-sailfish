@@ -111,7 +111,7 @@ Page{
             }
         });
     }
-    Component.onCompleted: {
+    onStatusChanged: {
         displayPoint()
     }
 }
