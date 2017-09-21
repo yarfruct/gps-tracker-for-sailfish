@@ -49,7 +49,7 @@ Item {
                tx.executeSql("DELETE FROM sPlace WHERE id = ?", [id]);
            });
        }
-    function updateName(id, name) {
+    function renamePoint(id, name) {
             database.transaction(function(tx) {
                 tx.executeSql("UPDATE sPlace SET name = ?
                                      WHERE id = ?", [name, id]);

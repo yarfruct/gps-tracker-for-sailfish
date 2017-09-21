@@ -76,7 +76,10 @@ Page{
                     id: rename
                     text: "Rename place"
                     onClicked: {
-                        pageStack.push(Qt.resolvedUrl("RenamePlace.qml"), {id: id});
+                        var dialog = pageStack.push(Qt.resolvedUrl("RenamePlace.qml"), {id: id});
+                        dialog.accepted.connect(function() {
+                            displayPoint();
+                        });
                     }
                 }
                 MenuItem{
@@ -84,7 +87,7 @@ Page{
                     text: "Remove place"
                     onClicked: {
                         dao.removePoint(id)
-                        displayPoint()
+                        listView.model.remove(model.index);
                     }
                 }
             }
@@ -108,9 +111,9 @@ Page{
             }
         });
     }
-    onStatusChanged: {
+    /*onStatusChanged: {
         displayPoint()
-    }
+    }*/
     Component.onCompleted: {
         displayPoint()
     }

@@ -35,12 +35,10 @@ import QtLocation 5.0
 import harbour.gps.tracker.GPXWrapper 1.0
 import "../service"
 import "../model"
-//import "../helper.js" as Helper
 
 Page {
     property var flag
     property alias place : map.center
-
     property bool rec: false
     id: page
     allowedOrientations: Orientation.All
@@ -121,6 +119,11 @@ Page {
             }
         }
     }
+
+    /*PlaceScreen{
+        onActivated: center = QtPositioning.coordinate(latitude, longitude)
+    }*/
+
     ControlMenu {
         anchors.right: parent.right
         anchors.rightMargin: 5
@@ -142,7 +145,7 @@ Page {
     }*/
     Label{
         id: scaleLabel
-        font.pixelSize: 20
+        font.pixelSize: 16
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: imageScale.horizontalCenter
         color: "black"
@@ -153,14 +156,14 @@ Page {
         anchors.left: parent.left
         anchors.bottom: parent.bottom
         opacity: 0.6
-        width: parent.parent.width * 0.3
+        width: 294 / 2.54
         height: parent.parent.height * 0.05
         source: "file:images/scale.png"
     }
     function scale() {
         var s
         s = 4007570 * (Math.abs(Math.cos(map.center.latitude))) / Math.pow(2 , (map.zoomLevel + 8))
-        s = (s * 295) / 2.54
+        s = (s * 294) / 2.54
         s = s.toFixed(2)
         scaleLabel.text = s + 'm в 1cm'
     }
@@ -175,8 +178,8 @@ Page {
             }
         });
     }
-    onStatusChanged:{
+    /*onStatusChanged:{
         pointView()
-    }
+    }*/
 }
 

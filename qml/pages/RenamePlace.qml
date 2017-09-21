@@ -26,7 +26,7 @@ Dialog {
         }
     }
     onAccepted: {
-        dao.updateName(id, nameTextField.text)
+        dao.renamePoint(id, nameTextField.text)
     }
 
     onRejected: {
