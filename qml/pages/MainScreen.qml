@@ -178,8 +178,8 @@ Page {
             }
         });
     }
-    /*onStatusChanged:{
+    onStatusChanged:{
         pointView()
-    }*/
+    }
 }
 

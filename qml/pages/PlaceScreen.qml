@@ -111,9 +111,6 @@ Page{
             }
         });
     }
-    /*onStatusChanged: {
-        displayPoint()
-    }*/
     Component.onCompleted: {
         displayPoint()
     }
