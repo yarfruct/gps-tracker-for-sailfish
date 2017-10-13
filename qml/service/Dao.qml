@@ -39,7 +39,7 @@ Item {
         database = LocalStorage.openDatabaseSync("sPlace", 1.0)
         database.transaction(function (tx) {
             tx.executeSql(
-                        'CREATE TABLE IF NOT EXISTS sPlace(id INTEGER PRIMARY' +
+                        'CREATE TABLE IF NOT EXISTS sPlace(id INTEGER PRIMARY ' +
                         'KEY AUTOINCREMENT, name TEXT, latitude DOUBLE,' +
                         'longitude DOUBLE, isView BOOLEAN)')
         })
