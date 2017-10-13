@@ -43,9 +43,6 @@ ApplicationWindow {
     GPXWrapper {
         id: gpx
     }
-    ScaleMap {
-        id: scaleMap
-    }
     initialPage: Component {
         MainScreen {
         }

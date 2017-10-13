@@ -150,17 +150,13 @@ Page {
         anchors.rightMargin: 5
         y: parent.height * 0.8
     }
-    /*ScaleMap{
-                anchors.left: parent.left
-                                    anchors.bottom: parent.bottom
-                                                            }*/
     Label {
         id: scaleLabel
         font.pixelSize: 16
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: imageScale.horizontalCenter
         color: "black"
-        text: 'x'
+        text: ''
     }
     Image {
         id: imageScale
