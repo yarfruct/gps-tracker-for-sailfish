@@ -38,7 +38,7 @@ CONFIG += sailfishapp_i18n
 # planning to localize your app, remember to comment out the
 # following TRANSLATIONS line. And also do not forget to
 # modify the localized app name in the the .desktop file.
-TRANSLATIONS += translations/harbour-gps-tracker-de.ts
+TRANSLATIONS += translations/harbour-gps-tracker-ru.ts
 
 DISTFILES += \
     qml/pages/mapMarker.png \
@@ -76,7 +76,8 @@ DISTFILES += \
     qml/service/Dao.qml \
     qml/model/MapViewModel.qml \
     qml/pages/SavePlace.qml \
-    qml/pages/RenamePlace.qml
+    qml/pages/RenamePlace.qml \
+    LICENCE
 
 HEADERS += \
     GPXlib/GPX.h \

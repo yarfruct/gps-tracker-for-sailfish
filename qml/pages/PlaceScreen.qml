@@ -1,3 +1,34 @@
+
+/*
+Copyright 2017 Alexey Kallistov, Stepan Morozov, Gleb Vtorov,
+Konstantin Samorodov, Andrey Vasilyev, Sergey Averkiev, Nikita Medvedev
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice,
+this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+this list of conditions and the following disclaimer in the documentation
+and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors
+may be used to endorse or promote products derived from this software without
+specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
+THE POSSIBILITY OF SUCH DAMAGE.
+*/
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import QtQuick.LocalStorage 2.0
@@ -6,12 +37,14 @@ import QtLocation 5.0
 import "../service"
 import "../model"
 
-Page{
+Page {
     id: page
 
     SilicaListView {
         id: listView
-        model: PointListModel {id: pointListModel}
+        model: PointListModel {
+            id: pointListModel
+        }
         anchors.fill: parent
         header: PageHeader {
             title: qsTr("Favourite places:")
@@ -44,7 +77,7 @@ Page{
                 }
 
                 Button {
-                    id:removeView
+                    id: removeView
                     color: "green"
                     width: parent.parent.width * 0.2
                     text: 'on'
@@ -68,48 +101,53 @@ Page{
                 anchors.verticalCenter: parent.verticalCenter
                 color: delegate.highlighted ? Theme.highlightColor : Theme.primaryColor
             }
-            menu: ContextMenu{
-                MenuLabel{
+            menu: ContextMenu {
+                MenuLabel {
                     text: "Place setting"
                 }
-                MenuItem{
+                MenuItem {
                     id: rename
                     text: "Rename place"
                     onClicked: {
-                        var dialog = pageStack.push(Qt.resolvedUrl("RenamePlace.qml"), {id: id});
-                        dialog.accepted.connect(function() {
-                            displayPoint();
-                        });
+                        var dialog = pageStack.push(Qt.resolvedUrl(
+                                                        "RenamePlace.qml"), {
+                                                        id: id
+                                                    })
+                        dialog.accepted.connect(function () {
+                            displayPoint()
+                        })
                     }
                 }
-                MenuItem{
-                    id:remove
+                MenuItem {
+                    id: remove
                     text: "Remove place"
                     onClicked: {
                         dao.removePoint(id)
-                        listView.model.remove(model.index);
+                        listView.model.remove(model.index)
                     }
                 }
             }
-            onClicked:{
+            onClicked: {
                 page.activated(latitude, longitude)
-                pageStack.navigateBack();
+                pageStack.navigateBack()
             }
         }
-        VerticalScrollDecorator {}
+        VerticalScrollDecorator {
+        }
     }
     signal activated(double latitude, double longitude)
-    function displayPoint(){
-        listView.model.clear();
-        dao.retriveAllPoint(function(points){
+    function displayPoint() {
+        listView.model.clear()
+        dao.retriveAllPoint(function (points) {
             for (var i = 0; i < points.length; i++) {
                 var point = points.item(i)
-                listView.model.addPoint(point.id, point.name, point.latitude, point.longitude, point.isView)
-                if(points.length === 0) {
-                    ifNoPoint.text = qsTr("You don't have any point");
+                listView.model.addPoint(point.id, point.name, point.latitude,
+                                        point.longitude, point.isView)
+                if (points.length === 0) {
+                    ifNoPoint.text = qsTr("You don't have any point")
                 }
             }
-        });
+        })
     }
     onStatusChanged: {
         displayPoint()
