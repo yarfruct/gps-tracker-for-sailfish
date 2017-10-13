@@ -132,9 +132,6 @@ Page {
         }
     }
 
-    /*PlaceScreen{
-                onActivated: center = QtPositioning.coordinate(latitude, longitude)
-                                }*/
     ControlMenu {
         anchors.right: parent.right
         anchors.rightMargin: 5
