@@ -53,7 +53,6 @@ Page {
     PositionSource {
         id: positionSource
         active: true
-        nmeaSource: "test.log"
         onPositionChanged: {
             if (rec == true) {
                 mapline.addCoordinate(position.coordinate)
