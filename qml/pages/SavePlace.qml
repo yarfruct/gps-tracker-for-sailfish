@@ -40,15 +40,22 @@ Dialog {
         width: parent.width
         DialogHeader {
             id: dialog
-            acceptText: qsTr("Save")
+            acceptText: qsTr("Add point")
             cancelText: qsTr("Cancel")
         }
+
+        Label {
+            text: qsT("Add new favorite point")
+            x: Theme.horizontalPageMargin
+        }
+
         Label {
             id: saveNameLabel
             text: qsTr("Name place: ")
             x: Theme.horizontalPageMargin
             color: Theme.highlightColor
         }
+
         TextField {
             id: nameTextField
             width: parent.width
@@ -57,11 +64,8 @@ Dialog {
             label: qsTr("Place")
         }
     }
+
     onAccepted: {
         dao.createPoint(nameTextField.text, latitude, longitude)
-    }
-
-    onRejected: {
-
     }
 }

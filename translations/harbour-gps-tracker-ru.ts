@@ -66,7 +66,7 @@
     <name>SavePlace</name>
     <message>
         <location filename="../qml/pages/SavePlace.qml" line="43"/>
-        <source>Save</source>
+        <source>Add point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -75,13 +75,13 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SavePlace.qml" line="48"/>
+        <location filename="../qml/pages/SavePlace.qml" line="54"/>
         <source>Name place: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SavePlace.qml" line="56"/>
-        <location filename="../qml/pages/SavePlace.qml" line="57"/>
+        <location filename="../qml/pages/SavePlace.qml" line="63"/>
+        <location filename="../qml/pages/SavePlace.qml" line="64"/>
         <source>Place</source>
         <translation type="unfinished"></translation>
     </message>
