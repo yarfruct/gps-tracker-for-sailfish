@@ -72,7 +72,7 @@ Page {
             gesture.enabled: true
             zoomLevel: 5
             minimumZoomLevel: 3
-            center: QtPositioning.coordinate(55.67, 37.56)
+            center: positionSource.position.coordinate
             MapPolyline {
                 id: mapline
                 line.width: 3
