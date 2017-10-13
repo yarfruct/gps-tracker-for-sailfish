@@ -40,19 +40,13 @@ Dialog {
     }
     onAccepted: {
         gpx.toFile(nameTextField.text)
-        console.log('from save' + gpx.size())
         gpx.clean()
-        console.log(previousPage(Page))
-        console.log("save")
-
     }
 
     onRejected: {
         gpx.clean()
-        console.log("delete")
     }
 
     onDone: {
-        console.log(gpx.size())
     }
 }

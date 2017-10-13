@@ -32,7 +32,6 @@ Page{
                       font.pointSize: 25
                    }
                   onClicked: {
-                      console.log(fileName + " selected" )
                   }
                   menu: ContextMenu{
                       MenuLabel{
@@ -42,13 +41,11 @@ Page{
                           id: rename
                           text: "Rename track"
                           onClicked: {
-                              console.log("rename"+fileName)
                           }
                       }
                       MenuItem{
                           text: "Remove track"
                           onClicked: {
-                              console.log("remove"+fileName)
                           }
                       }
                   }
