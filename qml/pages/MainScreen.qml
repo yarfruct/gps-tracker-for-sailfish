@@ -32,6 +32,7 @@ import QtQuick 2.0
 import Sailfish.Silica 1.0
 import QtPositioning 5.3
 import QtLocation 5.0
+import QtQuick.Window 2.2
 import harbour.gps.tracker.GPXWrapper 1.0
 import "../service"
 import "../model"
@@ -120,10 +121,6 @@ Page {
         }
     }
 
-    /*PlaceScreen{
-        onActivated: center = QtPositioning.coordinate(latitude, longitude)
-    }*/
-
     ControlMenu {
         anchors.right: parent.right
         anchors.rightMargin: 5
@@ -163,7 +160,7 @@ Page {
     function scale() {
         var s
         s = 4007570 * (Math.abs(Math.cos(map.center.latitude))) / Math.pow(2 , (map.zoomLevel + 8))
-        s = (s * 294) / 2.54
+        s = (s * (Screen.pixelDensity * 10))
         s = s.toFixed(2)
         scaleLabel.text = s + 'm в 1cm'
     }
@@ -178,8 +175,7 @@ Page {
             }
         });
     }
-    onStatusChanged:{
+    Component.onCompleted:{
         pointView()
     }
 }
-

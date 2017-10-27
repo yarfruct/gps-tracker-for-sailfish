@@ -40,6 +40,7 @@ Page{
                         addViev.visible = false
                         removeView.visible = true
                         dao.updateView(id, true)
+                        page.view()
                     }
                 }
 
@@ -54,6 +55,7 @@ Page{
                         removeView.visible = false
                         addViev.visible = true
                         dao.updateView(id, false)
+                        page.view()
                     }
                 }
             }
@@ -99,6 +101,7 @@ Page{
         VerticalScrollDecorator {}
     }
     signal activated(double latitude, double longitude)
+    signal view()
     function displayPoint(){
         listView.model.clear();
         dao.retriveAllPoint(function(points){
@@ -111,7 +114,7 @@ Page{
             }
         });
     }
-    onStatusChanged: {
+    Component.onCompleted:{
         displayPoint()
     }
 }

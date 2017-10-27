@@ -19,6 +19,7 @@ Item {
         });
     }
     function retriveAllPoint(callback){
+        database = LocalStorage.openDatabaseSync("sPlace", 1.0)
         database.readTransaction(function(tx){
             var result = tx.executeSql("SELECT * FROM sPlace");
             callback(result.rows);
