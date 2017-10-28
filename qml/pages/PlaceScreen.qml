@@ -94,15 +94,28 @@ Page {
             }
 
             Text {
-                id: pointView
+                id: pointViewName
                 elide: Text.ElideRight
                 anchors.left: parent.left
                 anchors.right: rowButton.left
-                text: name + ': ' + latitude + ', ' + longitude
+                font.pixelSize: 40
+                text: name
                 x: Theme.horizontalPageMargin
                 anchors.verticalCenter: parent.verticalCenter
                 color: delegate.highlighted ? Theme.highlightColor : Theme.primaryColor
             }
+            Text {
+                id: pointViewCoordinate
+                elide: Text.ElideRight
+                font.pixelSize: 25
+                anchors.top: pointViewName.bottom
+                anchors.left: parent.left
+                anchors.right: rowButton.left
+                text: latitude + ', ' + longitude
+                x: Theme.horizontalPageMargin
+                color: delegate.highlighted ? Theme.highlightColor : Theme.primaryColor
+            }
+
             menu: ContextMenu {
                 MenuLabel {
                     text: "Place setting"

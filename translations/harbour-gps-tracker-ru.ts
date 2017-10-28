@@ -25,7 +25,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PlaceScreen.qml" line="151"/>
+        <location filename="../qml/pages/PlaceScreen.qml" line="165"/>
         <source>You don&apos;t have any point</source>
         <translation type="unfinished"></translation>
     </message>

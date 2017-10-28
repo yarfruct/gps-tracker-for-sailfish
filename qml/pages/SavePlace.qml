@@ -45,7 +45,7 @@ Dialog {
         }
 
         Label {
-            text: qsT("Add new favorite point")
+            //text: qsT("Add new favorite point")
             x: Theme.horizontalPageMargin
         }
 
