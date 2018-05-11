@@ -48,7 +48,7 @@ Rectangle {
         opacity: 0.8
         icon.source: "file:buttons/tracks_button.png"
         icon.scale: (down) ? 0.14 * pr : 0.15 * pr
-        onClicked: pageStack.push(Qt.resolvedUrl("RecordedTracksScreen.qml"))
+        onClicked: pageStack.push(Qt.resolvedUrl("RecordedTracksScreen.qml"), {mapline: mapline})
     }
 
     IconButton {

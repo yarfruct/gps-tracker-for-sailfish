@@ -31,10 +31,13 @@ THE POSSIBILITY OF SUCH DAMAGE.
 */
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import QtPositioning 5.3
 import Qt.labs.folderlistmodel 2.1
 import harbour.gps.tracker.GPXWrapper 1.0
 
 Page {
+    property var mapline
+
     id: page
     SilicaListView {
         id: listView
@@ -63,6 +66,9 @@ Page {
             }
             onClicked: {
                 console.log(gpx.parseFile(filePath));
+                mapline.parent.parent.parent.rec = false;
+                mapline.path = getPath();
+                pageStack.pop();
             }
             menu: ContextMenu {
                 MenuLabel {
@@ -103,9 +109,16 @@ Page {
         }
         Component.onCompleted: updateModel()
     }
+
     onStatusChanged: {
         if (status == PageStatus.Active) {
             pageStack.pushAttached(Qt.resolvedUrl("ImportedTracksScreen.qml"))
         }
+    }
+
+    function getPath() {
+        return gpx.path().map(function(item) {
+            return QtPositioning.coordinate(item.latitude, item.longtitude, item.altitude);
+        });
     }
 }

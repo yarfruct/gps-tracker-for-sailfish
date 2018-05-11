@@ -33,7 +33,7 @@
 <context>
     <name>RecordedTracksScreen</name>
     <message>
-        <location filename="../qml/pages/RecordedTracksScreen.qml" line="53"/>
+        <location filename="../qml/pages/RecordedTracksScreen.qml" line="56"/>
         <source>Recorded tracks: </source>
         <translation type="unfinished"></translation>
     </message>
