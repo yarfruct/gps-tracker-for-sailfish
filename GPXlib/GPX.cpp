@@ -77,15 +77,17 @@ bool GPX::toXML(QByteArray* dest, QString*) {
 bool GPX::parseGPXFile(QString filePath, GPX* output, QString* messages) {
     QSharedPointer<QFile> fp(new QFile(filePath));
     if (!fp->exists()) {
-        *messages = "No such file:" + filePath;
+        if (messages) *messages = "No such file:" + filePath;
         return false;
     }
     QSharedPointer<GPXXMLHandler> handler(new GPXXMLHandler());
     QXmlSimpleReader reader;
     QXmlInputSource source(fp.data());
     reader.setContentHandler(handler.data());
-    if (!reader.parse(source))
+    if (!reader.parse(source)) {
+        if (messages) *messages = handler.data()->errorString();
         return false;
+    }
     fp->close();
     (*output).setPoints(handler->getPoints());
     return true;

@@ -48,6 +48,8 @@ bool GPXXMLHandler::endElement(const QString&,
 
 // virtual from QXmlDefaultHandler
 bool GPXXMLHandler::characters(const QString& ch) {
+    if (ch == "\n")
+        return true;
     bool ok = true;
     double ele = ch.toDouble(&ok);
     QDateTime time = QDateTime::fromString(ch, Qt::ISODate);

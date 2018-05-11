@@ -62,7 +62,7 @@ Page {
                 font.pointSize: 25
             }
             onClicked: {
-
+                console.log(gpx.parseFile(filePath));
             }
             menu: ContextMenu {
                 MenuLabel {
