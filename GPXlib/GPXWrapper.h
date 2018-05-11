@@ -76,6 +76,8 @@ public slots:
     void renameFile(const QString filename, const QString new_filename);
 
     void removeFile(const QString filename);
+
+    QVariantList path();
 };
 
 #endif // GPXWRAPPER_H

@@ -184,6 +184,12 @@ Page {
         })
     }
 
+    function getPath() {
+        return gpx.path().map(function(item) {
+            return QtPositioning.coordinate(item.latitude, item.longtitude, item.altitude);
+        });
+    }
+
     Component.onCompleted:{
         pointView()
     }

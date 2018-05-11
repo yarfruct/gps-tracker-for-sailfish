@@ -64,3 +64,12 @@ void GPXWrapper::removeFile(const QString filename) {
     QFile datafile("Tracks/RecordedTracks/" + filename);
     datafile.remove();
 }
+
+QVariantList GPXWrapper::path() {
+    QVariantList path;
+    for (GPXPoint point : points()) {
+        path.append(QVariantMap({{"longtitude", point.longitude},
+            {"latitude", point.latitude}, {"altitude", point.height}}));
+    }
+    return path;
+}
