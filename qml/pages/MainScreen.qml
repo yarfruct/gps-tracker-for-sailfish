@@ -74,11 +74,6 @@ Page {
             zoomLevel: 7
             minimumZoomLevel: 3
             center: map.center = positionSource.position.coordinate
-            MapPolyline {
-                id: mapline
-                line.width: 3
-                line.color: 'blue'
-            }
             MapQuickItem {
                 id: mapQuickItem
                 coordinate: positionSource.position.coordinate
@@ -132,6 +127,17 @@ Page {
         }
     }
 
+    MapPolyline {
+        id: mapline
+        line.width: 3
+        line.color: 'blue'
+        onPathChanged: map.addMapItem(mapline)
+
+        function drawPath() {
+            rec = false;
+            path = getPath();
+        }
+    }
     ControlMenu {
         anchors.right: parent.right
         anchors.rightMargin: 5

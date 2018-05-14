@@ -40,7 +40,7 @@ Rectangle {
     radius: 5
     IconButton {
         id: record
-        visible: true
+        visible: !rec
         opacity: 0.8
         icon.source: "file:buttons/record_button.png"
         icon.scale: (down) ? 0.22 * pr : 0.23 * pr
@@ -48,16 +48,15 @@ Rectangle {
         anchors.rightMargin: 20
         y: 20
         onClicked: {
-            mapline.visible = true
-            record.visible = false
-            stop.visible = true
-            pause.visible = true
-            rec = true
+            mapline.path = []
+            gpx.clean();
+            map.removeMapItem(mapline)
+            rec = true;
         }
     }
     IconButton {
         id: stop
-        visible: false
+        visible: rec
         anchors.left: parent.left
         anchors.leftMargin: 20
         y: 20
@@ -66,17 +65,14 @@ Rectangle {
         icon.scale: (down) ? 0.22 * pr : 0.23 * pr
         onClicked: {
             rec = false
-            pause.visible = false
-            record.visible = true
-            stop.visible = false
-            mapline.visible = false
             pageStack.push(Qt.resolvedUrl("SaveTrackScreen.qml"))
             mapline.path = []
+            map.removeMapItem(mapline)
         }
     }
     IconButton {
         id: pause
-        visible: false
+        visible: rec
         anchors.right: parent.right
         anchors.rightMargin: 20
         y: 20
@@ -84,9 +80,6 @@ Rectangle {
         icon.source: "file:buttons/pause_button.png"
         icon.scale: (down) ? 0.22 * pr : 0.23 * pr
         onClicked: {
-            mapline.visible = true
-            pause.visible = false
-            record.visible = true
             rec = false
         }
     }

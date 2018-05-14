@@ -65,9 +65,8 @@ Page {
                 font.pointSize: 25
             }
             onClicked: {
-                console.log(gpx.parseFile(filePath));
-                mapline.parent.parent.parent.rec = false;
-                mapline.path = getPath();
+                gpx.parseFile(filePath);
+                mapline.drawPath();
                 pageStack.pop();
             }
             menu: ContextMenu {
@@ -114,11 +113,5 @@ Page {
         if (status == PageStatus.Active) {
             pageStack.pushAttached(Qt.resolvedUrl("ImportedTracksScreen.qml"))
         }
-    }
-
-    function getPath() {
-        return gpx.path().map(function(item) {
-            return QtPositioning.coordinate(item.latitude, item.longtitude, item.altitude);
-        });
     }
 }
