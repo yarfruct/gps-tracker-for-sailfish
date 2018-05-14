@@ -12,7 +12,7 @@
 <context>
     <name>ImportedTracksScreen</name>
     <message>
-        <location filename="../qml/pages/ImportedTracksScreen.qml" line="51"/>
+        <location filename="../qml/pages/ImportedTracksScreen.qml" line="53"/>
         <source>Imported tracks:</source>
         <translation type="unfinished"></translation>
     </message>

@@ -48,14 +48,15 @@ bool GPXXMLHandler::endElement(const QString&,
 
 // virtual from QXmlDefaultHandler
 bool GPXXMLHandler::characters(const QString& ch) {
-    if (ch == "\n")
-        return true;
+    if (!this->lastQName.isEmpty() && this->lastQName.top() != "trkpt") return true;
+    QString trimmedString = ch.trimmed();
+    if (trimmedString.isEmpty()) return true;
     bool ok = true;
-    double ele = ch.toDouble(&ok);
-    QDateTime time = QDateTime::fromString(ch, Qt::ISODate);
+    double ele = trimmedString.toDouble(&ok);
+    QDateTime time = QDateTime::fromString(trimmedString, Qt::ISODate);
     if ((!this->lastQName.isEmpty() && this->lastQName.top() == "time"
             && this->currentPoint != 0) || !ok) {
-        this->errorMessage = "Failed to parse " + ch + " as double";
+        this->errorMessage = "Failed to parse " + trimmedString + " as double";
         return false;
     }
     if (!this->lastQName.isEmpty() && this->lastQName.top() == "ele" && this->currentPoint != 0)

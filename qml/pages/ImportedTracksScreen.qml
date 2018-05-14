@@ -34,6 +34,8 @@ import Sailfish.Silica 1.0
 import Qt.labs.folderlistmodel 2.1
 
 Page {
+    property var mapline
+
     id: page
     SilicaListView {
         id: listView
@@ -61,7 +63,9 @@ Page {
                 font.pointSize: 25
             }
             onClicked: {
-
+                console.log(gpx.parseFile(filePath));
+                mapline.drawPath();
+                pageStack.pop();
             }
             menu: ContextMenu {
                 MenuLabel {
