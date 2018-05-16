@@ -48,22 +48,19 @@ bool GPXXMLHandler::endElement(const QString&,
 
 // virtual from QXmlDefaultHandler
 bool GPXXMLHandler::characters(const QString& ch) {
-    if (!this->lastQName.isEmpty() && this->lastQName.top() != "trkpt") return true;
-    QString trimmedString = ch.trimmed();
-    if (trimmedString.isEmpty()) return true;
-    bool ok = true;
-    double ele = trimmedString.toDouble(&ok);
-    QDateTime time = QDateTime::fromString(trimmedString, Qt::ISODate);
-    if ((!this->lastQName.isEmpty() && this->lastQName.top() == "time"
-            && this->currentPoint != 0) || !ok) {
-        this->errorMessage = "Failed to parse " + trimmedString + " as double";
-        return false;
+    if (!lastQName.isEmpty() && this->currentPoint != 0) {
+        QString trimmedString = ch.trimmed();
+        if (lastQName.top() == "ele") {
+            bool ok;
+            currentPoint->height = trimmedString.toDouble(&ok);
+            if (!ok) errorMessage =  "Failed to parse " + trimmedString + " as double";
+            return ok;
+        } else if (lastQName.top() == "time") {
+            currentPoint->time = QDateTime::fromString(trimmedString, Qt::ISODate);
+            if (!currentPoint->time.isValid()) errorMessage = "Time is invalid";
+            return currentPoint->time.isValid();
+        }
     }
-    if (!this->lastQName.isEmpty() && this->lastQName.top() == "ele" && this->currentPoint != 0)
-        this->currentPoint->height = ele;
-    else if (!this->lastQName.isEmpty() && this->lastQName.top() == "time"
-             && this->currentPoint != 0)
-        this->currentPoint->time = time;
     return true;
 }
 
