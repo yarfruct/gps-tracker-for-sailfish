@@ -73,7 +73,7 @@ Page {
             gesture.enabled: true
             zoomLevel: 7
             minimumZoomLevel: 3
-            center: map.center = positionSource.position.coordinate
+            center: positionSource.position.coordinate
             MapQuickItem {
                 id: mapQuickItem
                 coordinate: positionSource.position.coordinate

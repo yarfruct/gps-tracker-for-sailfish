@@ -71,7 +71,8 @@ Rectangle {
         icon.source: "file:buttons/find_me_button.png"
         icon.scale: (down) ? 0.12 * pr : 0.13 * pr
         onClicked: {
-            map.center = positionSource.position.coordinate
+            map.center.latitude = positionSource.position.coordinate.latitude
+            map.center.longitude = positionSource.position.coordinate.longitude
         }
     }
 }
