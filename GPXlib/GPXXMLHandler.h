@@ -37,6 +37,8 @@ public:
     */
     QList<GPXPoint> getPoints();
 
+    bool isValidPoint();
+
 private:
     /**
     * @brief Handle the attributes of a trkpt. Sets the attributes on the currentPoint

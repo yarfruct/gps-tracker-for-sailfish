@@ -16,46 +16,47 @@ bool GPXXMLHandler::startElement(const QString&,
                                  const QString&,
                                  const QString& qName,
                                  const QXmlAttributes& atts) {
-    if (qName.toLower() == "trkpt") {
-        if (this->currentPoint != 0) {
-            this->errorMessage = "Mismatched element open/close tags "
+    if (qName == "trkpt" && isValidPoint()) {
+        if (currentPoint != 0) {
+            errorMessage = "Mismatched element open/close tags "
                                  "- there is already an open tag";
             return false;
         }
-        this->currentPoint = new GPXPoint();
-        this->processAttributes(atts);
+        currentPoint = new GPXPoint();
+        processAttributes(atts);
     }
-    this->lastQName.push(qName);
+    lastQName.push(qName);
     return true;
 }
 
 // virtual from QXmlDefaultHandler
-bool GPXXMLHandler::endElement(const QString&,
-                               const QString&,
-                               const QString& qName) {
+bool GPXXMLHandler::endElement(const QString&, const QString&, const QString& qName) {
+    if (lastQName.isEmpty() || lastQName.pop() != qName) {
+        errorMessage = "Mismatched element open and close tags";
+        return false;
+    }
     if (qName == "trkpt") {
-        if (this->currentPoint == 0) {
-            this->errorMessage = "Mismatched element open/close tags - there is no open tag";
+        if (currentPoint == 0) {
+            errorMessage = "Mismatched element open/close tags - there is no open tag";
             return false;
         }
-        this->points.append(*this->currentPoint);
-        delete this->currentPoint;
-        this->currentPoint = 0;
+        points.append(*currentPoint);
+        delete currentPoint;
+        currentPoint = 0;
     }
-    this->lastQName.pop();
     return true;
 }
 
 // virtual from QXmlDefaultHandler
 bool GPXXMLHandler::characters(const QString& ch) {
-    if (!lastQName.isEmpty() && this->currentPoint != 0) {
+    if (!lastQName.isEmpty() && currentPoint != 0) {
         QString trimmedString = ch.trimmed();
-        if (lastQName.top() == "ele") {
+        if (lastQName.top() == "ele" && !trimmedString.isEmpty()) {
             bool ok;
             currentPoint->height = trimmedString.toDouble(&ok);
             if (!ok) errorMessage =  "Failed to parse " + trimmedString + " as double";
             return ok;
-        } else if (lastQName.top() == "time") {
+        } else if (lastQName.top() == "time" && !trimmedString.isEmpty()) {
             currentPoint->time = QDateTime::fromString(trimmedString, Qt::ISODate);
             if (!currentPoint->time.isValid()) errorMessage = "Time is invalid";
             return currentPoint->time.isValid();
@@ -66,11 +67,11 @@ bool GPXXMLHandler::characters(const QString& ch) {
 
 // pure-virtul from QXmlContentHandler
 QString GPXXMLHandler::errorString() const {
-    return this->errorMessage;
+    return errorMessage;
 }
 
 QList<GPXPoint> GPXXMLHandler::getPoints() {
-    return this->points;
+    return points;
 }
 
 // private
@@ -81,13 +82,19 @@ void GPXXMLHandler::processAttributes(const QXmlAttributes& atts) {
             bool check = true;
             double coord = atts.value(i).toDouble(&check);
             if (!check) {
-                this->errorMessage = "Failed to parse:" + atts.value(i) + " as a double";
+                errorMessage = "Failed to parse:" + atts.value(i) + " as a double";
                 return;
             }
             if (qName.toLower() == "lat")
-                this->currentPoint->latitude = coord;
+                currentPoint->latitude = coord;
             else if (qName.toLower() == "lon")
-                this->currentPoint->longitude = coord;
+                currentPoint->longitude = coord;
         }
     }
+}
+
+bool GPXXMLHandler::isValidPoint() {
+    int stackSize = lastQName.size();
+    return stackSize > 2 && lastQName.at(stackSize - 1) == "trkseg"
+            && lastQName.at(stackSize - 2) == "trk";
 }
