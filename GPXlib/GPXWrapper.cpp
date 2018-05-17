@@ -1,56 +1,47 @@
 // Copyright (C) 2017 konstantin.samorodov.
 #include "GPXWrapper.h"
 
-GPXWrapper::GPXWrapper(QObject* parent) : QObject(parent) {
-    gpxObject = new GPX();
-}
-
-GPX* GPXWrapper::getGpxObject() {
-    return gpxObject;
-}
-
-void GPXWrapper::setGpxObject(GPX* s) {
-    gpxObject = s;
+GPXWrapper::GPXWrapper(QObject* parent)
+    : QObject(parent)
+    , gpxObject() {
 }
 
 void GPXWrapper::setPoints(QList<GPXPoint> List) {
-    gpxObject->setPoints(List);
+    gpxObject.setPoints(List);
 }
 
 const QList<GPXPoint>& GPXWrapper::points() const {
-    return gpxObject->points();
+    return gpxObject.points();
 }
 
 int GPXWrapper::size() {
-    QList<GPXPoint> list = gpxObject->points();
-    int size = list.count();
-    return size;
+    return gpxObject.points().size();
 }
 
 void GPXWrapper::clean() {
-    gpxObject = new GPX();
+    gpxObject.setPoints(QList<GPXPoint>());
 }
 
 void GPXWrapper::appendPoint(double lat, double lon, double height) {
-    GPXPoint* point = new GPXPoint();
-    point->longitude = lon;
-    point->latitude = lat;
-    point->height = height;
-    gpxObject->appendPoint(*point);
+    GPXPoint point;
+    point.longitude = lon;
+    point.latitude = lat;
+    point.height = height;
+    gpxObject.appendPoint(point);
     emit gpxObjectChanged();
 }
 
 void GPXWrapper::toFile(const QString filename) {
     QFile datafile("Tracks/RecordedTracks/" + filename + ".gpx");
     datafile.open(QIODevice::WriteOnly);
-    QByteArray* s = new QByteArray();
-    gpxObject->toXML(s);
-    datafile.write(*s);
+    QByteArray s;
+    gpxObject.toXML(&s);
+    datafile.write(s);
     datafile.close();
 }
 
 bool GPXWrapper::parseFile(QString filePath) {
-    bool tmp = GPX::parseGPXFile(filePath, gpxObject);
+    bool tmp = GPX::parseGPXFile(filePath, &gpxObject);
     emit gpxObjectChanged();
     return tmp;
 }

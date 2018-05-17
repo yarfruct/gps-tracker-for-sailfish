@@ -9,15 +9,11 @@
 
 class GPXWrapper : public QObject {
     Q_OBJECT
-    Q_PROPERTY(GPX* gpxObject READ getGpxObject WRITE setGpxObject NOTIFY gpxObjectChanged)
 public:
     explicit GPXWrapper(QObject* parent = 0);
 
-    GPX* getGpxObject();
-
-    void setGpxObject(GPX*);
 private:
-    GPX* gpxObject;
+    GPX gpxObject;
 
 signals:
     void gpxObjectChanged();
